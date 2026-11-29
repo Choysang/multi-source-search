@@ -1,0 +1,41 @@
+{
+  "id": "36kr",
+  "name": "36氪",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "科技商业",
+    "创业",
+    "融资"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "现成搜索+正文，适合作为新闻商业包直接试用",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "local browser CLI",
+      "credentials": "search=PUBLIC；article=INTERCEPT浏览器上下文，无平台开发者Key",
+      "verified_actions": [
+        "search.articles",
+        "read.article"
+      ],
+      "limits": [
+        "搜索渲染页面；正文从页面/响应解析；本轮未核评论"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/36kr/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/36kr/article.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "评论和作者全量文章动作未核实"
+  ],
+  "integration_status": "opencli_adapter_and_host_browser_handoff"
+}

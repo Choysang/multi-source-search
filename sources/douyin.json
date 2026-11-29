@@ -1,0 +1,109 @@
+{
+  "id": "douyin",
+  "name": "抖音",
+  "region": "CN",
+  "priority": "P0",
+  "tags": [
+    "短视频",
+    "消费",
+    "社会热点"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "本地浏览器搜索/详情，评论另用已验证后端；官方账号管理API仅限匹配用途",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "local CLI/browser bridge",
+      "credentials": "已登录douyin.com Chrome profile",
+      "verified_actions": [
+        "search.videos",
+        "read.video",
+        "list.creator_videos"
+      ],
+      "limits": [
+        "search从渲染DOM提取，上限30；未见评论读取适配器；搜索卡片不提供的播放/评论/分享指标在上游被填0，新适配层应转为unknown/null，不当真实零"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/douyin/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/douyin/detail.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/douyin/user-videos.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "MediaCrawler",
+      "transport": "local Python/Playwright or Chrome CDP",
+      "credentials": "本地平台登录态；按平台支持二维码/手机/cookie；无平台开发者 API Key",
+      "verified_actions": [
+        "search.content",
+        "read.content",
+        "list.comments",
+        "list.replies",
+        "list.creator_content"
+      ],
+      "limits": [
+        "README支持表列明7平台；评论需启用ENABLE_GET_COMMENTS；不同平台返回字段/分页需接入时试验；README明确非商业用途条件，不能默认作为商业产品内置后端"
+      ],
+      "evidence_urls": [
+        "https://github.com/NanmiCoder/MediaCrawler",
+        "https://github.com/NanmiCoder/MediaCrawler/tree/ded4273a64373004f855c38b34fa8e457e9197e4/media_platform"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "mediacrawler",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "TikHub",
+      "transport": "hosted HTTP API",
+      "credentials": "TikHub Bearer API Key",
+      "verified_actions": [
+        "search.content"
+      ],
+      "limits": [
+        "文档已核实综合搜索V2；评论/回复应逐个端点登记，不能从平台名推定"
+      ],
+      "evidence_urls": [
+        "https://docs.tikhub.io/370212774e0"
+      ],
+      "verification": "provider_docs_reviewed",
+      "live_tested": false,
+      "id": "tikhub",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "抖音开放平台",
+      "transport": "official HTTP API/OAuth",
+      "credentials": "已审核应用+对应scope+用户授权access_token",
+      "verified_actions": [
+        "list.authorized_user_video_comments",
+        "list.authorized_user_video_replies"
+      ],
+      "limits": [
+        "官方ma.item.comment说明范围是获授权用户的公开视频；本次读到某小程序评论列表页标暂不开放，不能当通用全站搜索默认后端"
+      ],
+      "evidence_urls": [
+        "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/api/open-interface/authorization/tt-show-douyin-open-auth"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "route_4",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "官方全站关键词搜索权限未核实；OpenCLI评论缺口；平台字幕与ASR须分开"
+  ],
+  "integration_status": "opencli_adapter_and_host_browser_handoff"
+}

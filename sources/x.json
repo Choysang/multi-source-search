@@ -1,0 +1,46 @@
+{
+  "id": "x",
+  "name": "X",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "时事",
+    "技术",
+    "金融",
+    "产品"
+  ],
+  "recommendation_status": "official_adapter_optional",
+  "route_summary": "复用宿主浏览器已授权会话搜索、读帖和查看可见回复；官方搜索为另行配置的候选路线。",
+  "routes": [
+    {
+      "provider": "X API",
+      "transport": "HTTP API",
+      "credentials": "开发者账户、项目/应用、访问令牌；可用档案范围取决于授权/套餐",
+      "verified_actions": [
+        "search.recent_posts",
+        "search.archive_posts"
+      ],
+      "limits": [
+        "当前近期搜索窗口为最近 7 天；全档案是另一个接口/访问条件",
+        "last30days 不能直接等同于近期搜索可覆盖",
+        "未核验具体 Post lookup、conversation_id 回复操作，不计入 verified_actions"
+      ],
+      "evidence_urls": [
+        "https://docs.x.com/x-api/posts/search/introduction",
+        "https://docs.x.com/x-api/posts/search/integrate/build-a-query"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "x_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "宿主浏览器已验证搜索、帖子及页面可见回复；完整会话和历史覆盖不保证。Post lookup 和会话回复分页需 endpoint 核验。",
+    "第三方 cookie CLI 路线未核验",
+    "不承诺匿名站内搜索"
+  ],
+  "integration_status": "host_browser_handoff_implemented"
+}

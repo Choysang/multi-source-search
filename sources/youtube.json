@@ -1,0 +1,116 @@
+{
+  "id": "youtube",
+  "name": "YouTube",
+  "region": "Global",
+  "priority": "P0",
+  "tags": [
+    "通用",
+    "教程",
+    "消费",
+    "时事"
+  ],
+  "recommendation_status": "official_plus_community_routes",
+  "route_summary": "官方 Data API 处理发现/元数据/评论；字幕按权限或第三方工具单独选择路线。",
+  "routes": [
+    {
+      "provider": "YouTube Data API",
+      "transport": "HTTP API",
+      "credentials": "公开请求使用 API key 或 OAuth",
+      "verified_actions": [
+        "search.videos",
+        "read.video_metadata",
+        "list.comment_threads",
+        "list.replies"
+      ],
+      "limits": [
+        "commentThreads.list 的内嵌 replies 可能不完整；用 comments.list(parentId) 分页补齐",
+        "视频关闭评论或受限时能力相应不可用",
+        "不含任意公开视频字幕下载能力"
+      ],
+      "evidence_urls": [
+        "https://developers.google.com/youtube/data/guides/authentication",
+        "https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list",
+        "https://developers.google.com/youtube/data/reference/rest/v3/comments/list",
+        "https://developers.google.com/youtube/data/guides/implementation/comments?hl=en"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "data_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "YouTube captions.download",
+      "transport": "HTTP API",
+      "credentials": "OAuth，且调用者具备该视频的编辑权限",
+      "verified_actions": [
+        "download.owned_or_editable_captions"
+      ],
+      "limits": [
+        "不能作为任意公开视频字幕接口",
+        "仅有 API key 不满足字幕下载授权"
+      ],
+      "evidence_urls": [
+        "https://developers.google.com/youtube/data/reference/rest/v3/captions/download"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "official_captions",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "youtube-transcript-api",
+      "transport": "Python library / CLI",
+      "credentials": "项目声明公开字幕不需要 API key；当前 cookie 认证功能不可用",
+      "verified_actions": [
+        "read.transcript",
+        "list.transcript_languages"
+      ],
+      "limits": [
+        "使用未文档的 YouTube web-client 接口",
+        "项目说明云端 IP 可能被阻止，实际部署必须探测",
+        "只承诺项目声明的动作，没有执行视频测试"
+      ],
+      "evidence_urls": [
+        "https://github.com/jdepoix/youtube-transcript-api"
+      ],
+      "verification": "project_docs_reviewed",
+      "live_tested": false,
+      "id": "transcript_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "yt-dlp",
+      "transport": "local CLI",
+      "credentials": "部分公开内容无需平台 Key；需要时用户配置 cookies/browser cookies",
+      "verified_actions": [
+        "search.videos",
+        "extract.subtitles",
+        "extract.comments"
+      ],
+      "limits": [
+        "具体视频、字幕类型和评论完整性需探针",
+        "不保证每个视频/部署均可成功；社区工具与官方 API 分开标识"
+      ],
+      "evidence_urls": [
+        "https://github.com/yt-dlp/yt-dlp"
+      ],
+      "verification": "project_docs_reviewed",
+      "live_tested": false,
+      "id": "yt_dlp",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "字幕语言、自动字幕可用性、部署 IP/会话兼容性未实测",
+    "不同版本 CLI 参数/输出字段需选定版本验收"
+  ],
+  "integration_status": "api_transcript_and_host_browser_handoff"
+}

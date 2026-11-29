@@ -1,0 +1,75 @@
+{
+  "id": "juejin",
+  "name": "掘金",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "前端",
+    "后端",
+    "移动开发"
+  ],
+  "recommendation_status": "public_site_and_host_browser",
+  "route_summary": "编程分类：关键词搜索由CLI交接第一方站内浏览器搜索；正文、顶层评论及回复预览可匿名读取，热榜和推荐流另列。",
+  "routes": [
+    {
+      "provider": "juejin-mcp",
+      "transport": "Go local MCP + REST",
+      "credentials": "二维码登录或导入Cookie",
+      "verified_actions": [
+        "search.articles",
+        "read.article",
+        "list.user_articles",
+        "read.user",
+        "list.hot",
+        "list.recommended",
+        "list.pins",
+        "list.article_comments"
+      ],
+      "limits": [
+        "README仍列18 tools，但当前mcp_server.go已注册第19项list_comments；post_comment/reply_comment是写操作不可替代读取；service.go实现POST interact_api/v1/comment/list，返回cursor/has_more；Comment含reply_infos；没有另行展开全部二级回复的证据；binary releases仍标TODO"
+      ],
+      "evidence_urls": [
+        "https://github.com/androidZzT/juejin-mcp",
+        "https://github.com/androidZzT/juejin-mcp/blob/8dade6de3dbd45eaa44af1b295c0e6c59691542b/mcp_server.go",
+        "https://github.com/androidZzT/juejin-mcp/blob/8dade6de3dbd45eaa44af1b295c0e6c59691542b/service.go",
+        "https://zhin.js.org/en/adapters/juejin"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "juejin_mcp",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "OpenCLI",
+      "transport": "HTTP CLI",
+      "credentials": "PUBLIC，无开发者Key",
+      "verified_actions": [
+        "list.hot",
+        "list.recommended"
+      ],
+      "limits": [
+        "现有目录仅hot/recommend；推荐有cursor，热榜有分类；不是关键词搜索"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/juejin/hot.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/juejin/recommend.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "关键词搜索返回requires_host，需宿主执行真实浏览器搜索，不是Python自动取得结果；2026-11-14已匿名核验搜索到同一文章正文和非空评论。",
+    "站点接口的评论列表仅提供嵌入回复预览；浏览器已验证一条评论的10条可见回复，其他帖子及完整历史未验证。独立子回复接口及现成MCP稳定性未验证。"
+  ],
+  "integration_status": "native_keyword_host_handoff_public_article_comments_and_reply_preview",
+  "runtime_routes": [
+    {"id": "juejin_public_site_api", "module": "juejin", "actions": ["list.hot", "list.recommended", "list.comments", "list.replies"]}
+  ]
+}

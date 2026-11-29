@@ -1,0 +1,11 @@
+{
+  "id": "baidu_web",
+  "name": "百度网页搜索",
+  "region": "CN",
+  "priority": "P0",
+  "tags": ["网页索引", "通用"],
+  "route_summary": "通过宿主浏览器查询百度网页索引，读取目标网站是单独动作。",
+  "integration_status": "host_browser_handoff",
+  "routes": [],
+  "unverified_or_missing": ["搜索引擎不提供目标网站的完整站内数据或评论", "转跳链接、广告和当前网络可用性需要逐次核对"]
+}

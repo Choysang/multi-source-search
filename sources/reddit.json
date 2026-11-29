@@ -1,0 +1,70 @@
+{
+  "id": "reddit",
+  "name": "Reddit",
+  "region": "Global",
+  "priority": "P0",
+  "tags": [
+    "通用",
+    "编程",
+    "金融",
+    "生活"
+  ],
+  "recommendation_status": "official_access_setup_required",
+  "route_summary": "先提供获批准 OAuth 的配置路线；未配置时只做明确标记的公开网页发现降级。",
+  "routes": [
+    {
+      "provider": "Reddit Data API",
+      "transport": "HTTP API",
+      "credentials": "平台批准的数据访问资格、注册 OAuth token、描述性 User-Agent",
+      "verified_actions": [],
+      "limits": [
+        "2026 官方 Wiki 明确无 OAuth/登录凭据流量会被阻止",
+        "商业使用需对应批准/协议",
+        "本次验证访问要求，没有逐一核验搜索/帖子/评论 endpoint；这些不计入 verified_actions"
+      ],
+      "evidence_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki",
+        "https://redditinc.com/policies/data-api-terms",
+        "https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data",
+        "https://support.reddithelp.com/hc/cs-cz/articles/16471395473812-Boty-a-n%C3%A1stroje-moderace"
+      ],
+      "verification": "official_auth_policy_reviewed",
+      "live_tested": false,
+      "id": "reddit_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "PRAW",
+      "transport": "Python client for official Reddit OAuth API",
+      "credentials": "获批准的 Reddit API 应用与 OAuth 凭证，具体 read-only grant 按账户配置",
+      "verified_actions": [
+        "search.submissions",
+        "read.submission",
+        "list.comments",
+        "list.replies"
+      ],
+      "limits": [
+        "MoreComments/replace_more 可能触发额外请求，应有界展开。",
+        "不以匿名 .json 作为稳定默认。"
+      ],
+      "evidence_urls": [
+        "https://praw.readthedocs.io/en/stable/code_overview/models/subreddit.html",
+        "https://praw.readthedocs.io/en/stable/tutorials/comments.html",
+        "https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki"
+      ],
+      "verification": "maintainer_docs_and_platform_auth_reviewed",
+      "live_tested": false,
+      "id": "praw",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "PRAW 搜索与评论树文档已核；选定版本的认证、更多回复和分页行为尚未在目标环境运行。",
+    "服务可访问范围由已批准的账户和 API 配置决定。"
+  ],
+  "integration_status": "oauth_adapter_and_host_browser_handoff"
+}

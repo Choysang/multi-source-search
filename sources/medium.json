@@ -1,0 +1,63 @@
+{
+  "id": "medium",
+  "name": "Medium",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "专业文章",
+    "生活",
+    "科技"
+  ],
+  "recommendation_status": "rss_html_adapter",
+  "route_summary": "使用官方 RSS、公开 HTML 和宿主浏览器；浏览器可执行站内搜索、阅读及可见讨论，不依赖已弃用 Medium API。",
+  "routes": [
+    {
+      "provider": "Medium official RSS",
+      "transport": "RSS / public HTTP",
+      "credentials": "公开 feed 无平台 Key；付费内容另受可见性约束",
+      "verified_actions": [
+        "read.profile_feed",
+        "read.publication_feed",
+        "read.tag_feed"
+      ],
+      "limits": [
+        "官方 RSS 不提供付费故事完整内容",
+        "RSS 不是全站关键词搜索，也不包含完整响应区"
+      ],
+      "evidence_urls": [
+        "https://help.medium.com/hc/en-us/articles/214874118-Using-RSS-feeds-of-profiles-publications-and-topics"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": true,
+      "live_tested_at": "2026-11-09",
+      "live_tested_actions": ["read.tag_feed"],
+      "id": "medium_official_rss",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "Medium legacy API",
+      "transport": "legacy HTTP API",
+      "credentials": "不推荐新集成",
+      "verified_actions": [],
+      "limits": [
+        "官方仓库已归档并声明不再支持、不推荐新集成"
+      ],
+      "evidence_urls": [
+        "https://github.com/Medium/medium-api-docs"
+      ],
+      "verification": "deprecation_reviewed",
+      "live_tested": false,
+      "id": "medium_legacy_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "公开文章的通用 HTML 提取已实测；宿主浏览器已实测站内搜索、文章、可见评论与嵌套回复。不保证全部评论、历史或付费全文。",
+    "不能将旧官方 API 宣称为现代全站搜索接口"
+  ],
+  "integration_status": "public_html_feed_and_host_browser_discussions"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "bluesky",
+  "name": "Bluesky",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "科技",
+    "时事",
+    "社区"
+  ],
+  "recommendation_status": "public_api_candidate",
+  "route_summary": "公开 API 读取帖子及直接回复快照；站内搜索和可见讨论可交接已登录的宿主浏览器。",
+  "routes": [
+    {
+      "provider": "Bluesky AppView API",
+      "transport": "HTTP API",
+      "credentials": "多数 app.bsky GET 被官方说明为公共；具体方法需核验，账户操作经 PDS/授权",
+      "verified_actions": ["read.post", "list.comments", "list.replies"],
+      "limits": [
+        "getPostThread 已用于公开帖子和直接回复的实网读取；本次匿名 searchPosts 返回 HTTP 403",
+        "getPosts 未单独验收，直接回复快照不保证完整线程",
+        "AppView 搜索不等同于整个 AT Protocol 网络完整内容"
+      ],
+      "evidence_urls": [
+        "https://docs.bsky.app/docs/api/app-bsky-feed-get-feed",
+        "https://docs.bsky.app/docs/api/app-bsky-feed-search-posts",
+        "https://docs.bsky.app/docs/api/app-bsky-feed-get-post-thread"
+      ],
+      "verification": "official_reference_overview_reviewed",
+      "live_tested": true,
+      "live_tested_at": "2026-11-09",
+      "live_tested_actions": ["read.post", "list.replies"],
+      "id": "bluesky_appview_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "本次匿名 searchPosts 返回 403；登录后宿主浏览器已验证站内搜索、帖子和可见回复，其他账户权限及全部分页未验证。",
+    "公开 API 的回复仅为直接回复快照，嵌套回复需单独读取；浏览器路线只读取实际可见内容，不保证完整历史。"
+  ],
+  "integration_status": "public_post_thread_api_and_host_browser_search_discussions",
+  "runtime_routes": [
+    {"id": "bluesky_public_api", "module": "bluesky", "actions": ["read.post", "list.comments", "list.replies"]}
+  ]
+}

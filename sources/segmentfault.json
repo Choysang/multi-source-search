@@ -1,0 +1,38 @@
+{
+  "id": "segmentfault",
+  "name": "SegmentFault 思否",
+  "region": "CN",
+  "priority": "P2",
+  "tags": [
+    "编程问答",
+    "技术文章"
+  ],
+  "recommendation_status": "source_candidate",
+  "route_summary": "网页索引发现和公开 HTML 正文可用；站内搜索、可见问答和文章讨论可交接宿主浏览器。",
+  "routes": [
+    {
+      "provider": "configured web search + public reader",
+      "transport": "通用搜索/HTTP或浏览器阅读",
+      "credentials": "取决于用户选用搜索后端；公开页面读取得到的内容",
+      "verified_actions": [
+        "search.public_web_index"
+      ],
+      "limits": [
+        "设计回退模板site:segmentfault.com；本轮未核实成熟原生搜索/问答评论MCP，能力只到公开网页发现"
+      ],
+      "evidence_urls": [
+        "https://segmentfault.com"
+      ],
+      "verification": "design_fallback_not_adapter_verified",
+      "live_tested": false,
+      "id": "configured_web_search_public_reader",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "站内混合搜索、问答/文章筛选、问题和页面可见回答已在宿主浏览器验证；文章评论及可见嵌套回复也已验证。评论异步加载前可能暂显0条，须等待页面稳定；完整回答及评论覆盖尚未验证。"
+  ],
+  "integration_status": "public_html_index_and_host_browser_search_discussions"
+}

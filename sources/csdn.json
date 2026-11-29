@@ -1,0 +1,70 @@
+{
+  "id": "csdn",
+  "name": "CSDN",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "编程",
+    "运维",
+    "技术文章"
+  ],
+  "recommendation_status": "candidate_adapter",
+  "route_summary": "站点搜索博客、读取公共文章和分页评论；页内嵌入回复按父级读取",
+  "routes": [
+    {
+      "provider": "csdn-cli",
+      "transport": "local CLI / stdio MCP / HTTP",
+      "credentials": "作者文档说明匿名GET，不需API Key",
+      "verified_actions": [
+        "search.blogs",
+        "search.questions",
+        "search.forum",
+        "read.article",
+        "read.user",
+        "list.user_articles",
+        "list.article_comments",
+        "read.embedded_replies"
+      ],
+      "limits": [
+        "search type blog/all/ask/download/bbs；代码已核/api/v3/search和/phoenix/web/v1/comment/list/{articleID}分页；提取响应sub字段并保留parentId，不承诺另外取齐所有子回复；项目说明comments在部分环境会403，不能当空评论；先做smoke验证"
+      ],
+      "evidence_urls": [
+        "https://github.com/tamnd/csdn-cli",
+        "https://github.com/tamnd/csdn-cli/blob/4e4df2df48599debd9be2a6e96c1726af79c62f4/csdn/api.go"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "csdn_cli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "unified-search-MCP-Server",
+      "transport": "MCP+browser-harness/CDP",
+      "credentials": "用户已有浏览器登录态",
+      "verified_actions": [
+        "search.content"
+      ],
+      "limits": [
+        "README注明CSDN /api/v3/search；本轮仅核文档，不声称正文/评论已支持"
+      ],
+      "evidence_urls": [
+        "https://github.com/cn-hash/unified-search-MCP-Server"
+      ],
+      "verification": "project_docs_reviewed",
+      "live_tested": false,
+      "id": "unified_search_mcp_server",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "站点接口不是已证实的正式开放 API；嵌入回复不保证完整，反爬拦截不得记为空评论"
+  ],
+  "integration_status": "public_site_search_comments_and_html_implemented",
+  "runtime_routes": [
+    {"id": "csdn_public_site_api", "module": "csdn", "actions": ["search.blogs", "list.comments", "list.replies"]}
+  ]
+}

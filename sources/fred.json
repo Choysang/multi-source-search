@@ -1,0 +1,42 @@
+{
+  "id": "fred",
+  "name": "FRED",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "金融",
+    "宏观经济"
+  ],
+  "recommendation_status": "official_keyed_adapter",
+  "route_summary": "用户配置自己的 FRED key 后启用宏观系列检索与读取。",
+  "routes": [
+    {
+      "provider": "FRED API",
+      "transport": "HTTP API",
+      "credentials": "所有 web-service 请求需 API key；官方要求各应用用户使用自己的 key",
+      "verified_actions": [
+        "search.series"
+      ],
+      "limits": [
+        "本次 key 页面明确给出 series/search 例子",
+        "observations/系列详情等具体 endpoint 未逐一打开，不列入 verified_actions"
+      ],
+      "evidence_urls": [
+        "https://fred.stlouisfed.org/docs/api/api_key.html"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "fred_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "series observations、元数据读取 endpoint 与频率/时间字段需后续核验"
+  ],
+  "integration_status": "official_series_api_implemented_key_required",
+  "runtime_routes": [
+    {"id": "fred_api", "module": "fred", "actions": ["search.series", "read.series", "list.observations"]}
+  ]
+}

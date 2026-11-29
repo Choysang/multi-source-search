@@ -1,0 +1,11 @@
+{
+  "id": "pubmed", "name": "PubMed", "region": "Global", "priority": "P2",
+  "tags": ["学术", "医学", "生命科学"],
+  "route_summary": "使用 NCBI E-utilities 搜索 PubMed 并按 PMID 获取可用摘要。",
+  "routes": [{"id": "pubmed_eutils", "provider": "NCBI E-utilities", "transport": "public HTTPS",
+    "credentials": "匿名请求受 NCBI 限速", "verified_actions": ["search.works", "read.work"],
+    "limits": ["检索记录不代表全文或摘要均可用", "正文摘要不构成医疗建议"],
+    "evidence_urls": ["https://www.ncbi.nlm.nih.gov/books/NBK25501/"],
+    "verification": "official_docs_and_public_api", "live_tested": true, "live_tested_at": "2026-11-09", "live_tested_actions": ["search.works", "read.work"]}],
+  "runtime_routes": [{"id": "pubmed_eutils", "module": "academic", "actions": ["search.works", "read.work"]}]
+}

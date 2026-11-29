@@ -1,0 +1,39 @@
+{
+  "id": "oschina",
+  "name": "开源中国",
+  "region": "CN",
+  "priority": "P2",
+  "tags": [
+    "开源软件",
+    "技术新闻",
+    "开发讨论"
+  ],
+  "recommendation_status": "source_candidate",
+  "route_summary": "软件更新列表与可见文章正文可交接宿主浏览器；关键词搜索可用网页索引发现。",
+  "routes": [
+    {
+      "provider": "configured web search + public reader",
+      "transport": "通用搜索/HTTP或浏览器阅读",
+      "credentials": "取决于用户选用搜索后端",
+      "verified_actions": [
+        "search.public_web_index"
+      ],
+      "limits": [
+        "设计回退模板site:oschina.net；本轮未核实原生站内搜索/评论MCP；不可将工具文档镜像当社区全量来源"
+      ],
+      "evidence_urls": [
+        "https://www.oschina.net"
+      ],
+      "verification": "design_fallback_not_adapter_verified",
+      "live_tested": false,
+      "id": "configured_web_search_public_reader",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "已验证浏览器中的软件更新列表和一篇文章正文；站内关键词搜索页为空，原因未确认。文章评论、其他分类和完整历史仍待验证。"
+  ],
+  "integration_status": "public_html_index_and_host_browser_software_news"
+}

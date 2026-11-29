@@ -1,0 +1,46 @@
+{
+  "id": "eastmoney",
+  "name": "东方财富",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "行情",
+    "财经新闻",
+    "公告"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "金融首轮加入公告/快讯；股吧另作源适配",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "public HTTP CLI",
+      "credentials": "PUBLIC，无平台API Key",
+      "verified_actions": [
+        "read.quote",
+        "list.announcements",
+        "list.newsflash"
+      ],
+      "limits": [
+        "行情push2.eastmoney.com/api/qt/ulist.np/get；公告np-anotice-stock.eastmoney.com/api/security/ann；快讯np-listapi.eastmoney.com/comm/web/getFastNewsList；都是站点接口而非已证实正式开放API；不覆盖股吧帖子搜索/评论"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/eastmoney/quote.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/eastmoney/announcement.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/eastmoney/kuaixun.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "股吧由独立的 guba 来源处理；公告全文PDF与原始交易所披露应优先链接读取"
+  ],
+  "integration_status": "public_site_snapshots_implemented",
+  "runtime_routes": [
+    {"id": "eastmoney_site_api", "module": "eastmoney", "actions": ["read.quote", "list.announcements", "list.newsflash"]}
+  ]
+}

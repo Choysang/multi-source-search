@@ -1,0 +1,62 @@
+{
+  "id": "hacker_news",
+  "name": "Hacker News",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "编程",
+    "创业",
+    "技术"
+  ],
+  "recommendation_status": "public_adapter",
+  "route_summary": "官方 Firebase API 读取帖子和评论；Algolia HN Search 作为独立发现路线。",
+  "routes": [
+    {
+      "provider": "Hacker News official API",
+      "transport": "public HTTP API",
+      "credentials": "无需账户 Key",
+      "verified_actions": [
+        "read.item",
+        "list.top_stories",
+        "read.comment_tree"
+      ],
+      "limits": [
+        "评论树由 item.kids 遍历；已删除/不可见项不能恢复",
+        "官方 API 本身不提供关键词全文搜索"
+      ],
+      "evidence_urls": [
+        "https://github.com/hackernews/api"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "hacker_news_official_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "Algolia HN Search",
+      "transport": "public HTTP API / web",
+      "credentials": "公共服务；具体参数/认证行为待运行探针",
+      "verified_actions": [],
+      "limits": [
+        "Algolia 官方搜索前端仓库存在且当前归档",
+        "API 文档页面为 JS 渲染，本次未完整读取参数，不计入已核验 search endpoint"
+      ],
+      "evidence_urls": [
+        "https://github.com/algolia/hn-search",
+        "https://hn.algolia.com/api"
+      ],
+      "verification": "official_project_identity_reviewed",
+      "live_tested": false,
+      "id": "algolia_hn_search",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "Algolia search/search_by_date 参数与可用性需补验证"
+  ],
+  "integration_status": "public_search_and_read_implemented"
+}

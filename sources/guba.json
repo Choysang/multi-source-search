@@ -1,0 +1,19 @@
+{
+  "id": "guba",
+  "name": "东方财富股吧",
+  "region": "CN",
+  "priority": "P2",
+  "tags": ["股票讨论", "投资社区"],
+  "recommendation_status": "public_site_and_host_browser",
+  "route_summary": "金融分类：CLI关键词搜帖交接第一方浏览器；公开正文可直接读，评论及可见回复交接浏览器；股票代码列表另列。",
+  "routes": [],
+  "runtime_routes": [
+    {"id": "guba_public_html", "module": "guba", "actions": ["list.topics", "read.thread"]}
+  ],
+  "unverified_or_missing": [
+    "关键词搜索返回requires_host，需宿主执行；2026-11-14匿名核验招商银行搜索命中到同帖正文和两条非空评论（含作者回复）。",
+    "按六位股票代码取得的帖子列表是快照，不是关键词搜索或完整历史；仅保留股吧本站帖子。正文支持六位股票代码、bk、六位数字is及bkhk板块格式，其他格式未接。",
+    "评论和回复只核验页面可见范围；部分帖子查看更多评论需要登录。初始0不代表已加载，不保证完整分页或完整父子关系。"
+  ],
+  "integration_status": "native_keyword_host_handoff_public_thread_html_and_visible_comments"
+}

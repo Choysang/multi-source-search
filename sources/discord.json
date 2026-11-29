@@ -1,0 +1,51 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "用户指定社区",
+    "编程",
+    "游戏",
+    "产品"
+  ],
+  "recommendation_status": "authorized_community_adapter",
+  "route_summary": "配置用户选择的 guild/channel，使用官方消息搜索与读取接口，不作为全网搜索引擎。",
+  "routes": [
+    {
+      "provider": "Discord official API",
+      "transport": "HTTP API / authorized bot",
+      "credentials": "Bot/application 授权；READ_MESSAGE_HISTORY；读取频道还需 VIEW_CHANNEL；内容受 MESSAGE_CONTENT intent 控制",
+      "verified_actions": [
+        "search.guild_messages",
+        "read.channel_messages",
+        "read.message",
+        "read.message_references"
+      ],
+      "limits": [
+        "当前官方已有 Search Guild Messages",
+        "只覆盖被授权的 guild/channel",
+        "未启用或未获批 MESSAGE_CONTENT 时相关内容字段可能为空",
+        "索引未就绪可能返回 202/retry_after；回复关系与 thread 要分别保留"
+      ],
+      "evidence_urls": [
+        "https://docs.discord.com/developers/resources/message",
+        "https://support-dev.discord.com/hc/en-us/articles/6207308062871-What-are-Privileged-Intents"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "discord_official_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "具体 bot 访问范围/intent 状态未实测",
+    "论坛频道/归档 thread 完整遍历需逐动作验证"
+  ],
+  "integration_status": "official_channel_scoped_adapter_implemented_credentials_required",
+  "runtime_routes": [
+    {"id": "discord_official_api", "module": "discord", "actions": ["search.guild_messages", "read.message", "list.posts", "list.replies"]}
+  ]
+}

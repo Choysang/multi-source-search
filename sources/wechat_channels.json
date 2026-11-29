@@ -1,0 +1,69 @@
+{
+  "id": "wechat_channels",
+  "name": "微信视频号",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "视频",
+    "新闻",
+    "生活"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "可交接已登录微信桌面端搜索视频、读取作品和可见评论；第三方平台路线仍需单独配置。",
+  "routes": [
+    {
+      "provider": "RedFox wechat-channels MCP",
+      "transport": "local MCP / HTTP MCP over hosted API",
+      "credentials": "REDFOX_API_KEY",
+      "verified_actions": [
+        "search.videos",
+        "search.users",
+        "read.video",
+        "list.creator_videos",
+        "transcribe.video"
+      ],
+      "limits": [
+        "POST /story/api/sphAllData/searchWork、queryWorkDetail、queryWorkList、searchUser；短链详情/story/api/sph/ability/workLinkDetail；转写/story/api/parseWork/sphSubtitle/submit与/result；本轮未见评论工具"
+      ],
+      "evidence_urls": [
+        "https://github.com/redfox-data/redfox-mcp/blob/30345c422b26c228da8d1a6f3674e1552de3da81/packages/redfox-wechat-channels-mcp/src/redfox_wechat_channels_mcp/server.py",
+        "https://github.com/redfox-data/redfox-mcp"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "redfox",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "TikHub",
+      "transport": "hosted HTTP API or MCP",
+      "credentials": "TIKHUB_API_KEY",
+      "verified_actions": [
+        "search.videos",
+        "read.video"
+      ],
+      "limits": [
+        "搜视频号与公众号搜索分源；评论和完整回复未核实。"
+      ],
+      "evidence_urls": [
+        "https://github.com/TikHub/TikHub-API-Python-SDK/blob/main/docs/reference.md"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "endpoint_examples": {
+        "search.videos": "POST /api/v1/wechat_search/v2/fetch_search_videos",
+        "read.video": "POST /api/v1/wechat_channels/v2/fetch_video_detail"
+      },
+      "id": "tikhub",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "微信桌面端已验证搜索、作品、评论和可见嵌套回复；完整回复、父评论ID、转写及公开网页无Key检索未核实。与公众号分独立源。"
+  ],
+  "integration_status": "host_app_handoff_implemented"
+}

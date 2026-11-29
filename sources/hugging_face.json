@@ -1,0 +1,69 @@
+{
+  "id": "hugging_face",
+  "name": "Hugging Face",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "AI",
+    "模型",
+    "数据集",
+    "编程"
+  ],
+  "recommendation_status": "official_adapter",
+  "route_summary": "官方公开 API 支持模型、数据集、Space 的检索、元数据和仓库讨论；card 和文件正文另行处理。",
+  "routes": [
+    {
+      "provider": "huggingface_hub",
+      "transport": "official Python library / HTTP API",
+      "credentials": "公开读取可 token=False；私有或受限仓库按账户 token",
+      "verified_actions": [
+        "list.repo_discussions",
+        "read.discussion_details"
+      ],
+      "limits": [
+        "模型、数据集与 Space 的公开搜索及讨论另由 HTTP 适配器实测；这里未对本地 Python 库执行实网验收",
+        "仓库类别包含 model/dataset/space，权限因对象而异"
+      ],
+      "evidence_urls": [
+        "https://huggingface.co/docs/huggingface_hub/guides/community",
+        "https://huggingface.co/docs/huggingface_hub/guides/search",
+        "https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "huggingface_hub",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "hf CLI",
+      "transport": "local CLI",
+      "credentials": "沿用用户的 Hugging Face 登录/token；公开范围视动作",
+      "verified_actions": [
+        "list.repo_discussions",
+        "read.discussion_thread"
+      ],
+      "limits": [
+        "当前指南列出 hf discussions list/info；选定发行版需确认这些子命令存在"
+      ],
+      "evidence_urls": [
+        "https://huggingface.co/docs/huggingface_hub/guides/community"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "hf_cli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "公开模型、数据集与 Space 的搜索、元数据和讨论已接入；模型卡与仓库文件正文未封装。",
+    "私有/gated 资源权限未实测"
+  ],
+  "integration_status": "public_repository_api_implemented",
+  "runtime_routes": [
+    {"id": "huggingface_public_api", "module": "huggingface", "actions": ["search.models", "search.datasets", "search.spaces", "read.model", "read.dataset", "read.space", "list.discussions", "read.discussion", "list.comments"]}
+  ]
+}

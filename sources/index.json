@@ -1,0 +1,834 @@
+[
+  {"id":"baidu_web","name":"百度网页搜索","region":"CN","priority":"P0","tags":["网页索引","通用"],"domains":["daily"],"documented_actions":["search.web_index"]},
+  {"id":"yandex_web","name":"Yandex Search","region":"Global","priority":"P2","tags":["网页索引","待验证"],"domains":["daily"],"documented_actions":["search.web_index"]},
+  {
+    "id": "xiaohongshu",
+    "name": "小红书",
+    "region": "CN",
+    "priority": "P0",
+    "tags": [
+      "生活消费",
+      "产品体验",
+      "旅行",
+      "内容创作"
+    ],
+    "domains": [
+      "daily"
+    ],
+    "documented_actions": [
+      "list.comments",
+      "list.creator_content",
+      "list.replies",
+      "read.note",
+      "search.notes"
+    ]
+  },
+  {
+    "id": "douyin",
+    "name": "抖音",
+    "region": "CN",
+    "priority": "P0",
+    "tags": [
+      "短视频",
+      "消费",
+      "社会热点"
+    ],
+    "domains": [
+      "daily"
+    ],
+    "documented_actions": [
+      "list.authorized_user_video_comments",
+      "list.authorized_user_video_replies",
+      "list.comments",
+      "list.creator_content",
+      "list.creator_videos",
+      "list.replies",
+      "read.content",
+      "read.video",
+      "search.content",
+      "search.videos"
+    ]
+  },
+  {
+    "id": "weibo",
+    "name": "微博",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "新闻热点",
+      "社会讨论",
+      "政策反应"
+    ],
+    "domains": [
+      "public_affairs"
+    ],
+    "documented_actions": [
+      "list.comments",
+      "list.creator_content",
+      "list.replies",
+      "read.content",
+      "read.post",
+      "search.content",
+      "search.posts",
+      "search.user_posts"
+    ]
+  },
+  {
+    "id": "zhihu",
+    "name": "知乎",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "技术",
+      "问答",
+      "生活决策",
+      "社会讨论"
+    ],
+    "domains": [
+      "programming",
+      "daily"
+    ],
+    "documented_actions": [
+      "list.answer_comments",
+      "list.comments",
+      "list.creator_content",
+      "list.replies",
+      "read.content",
+      "read.question_answers",
+      "search.answers",
+      "search.articles",
+      "search.content",
+      "search.questions"
+    ]
+  },
+  {
+    "id": "bilibili",
+    "name": "哔哩哔哩",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "视频教程",
+      "科技",
+      "测评",
+      "知识"
+    ],
+    "domains": [
+      "daily"
+    ],
+    "documented_actions": [
+      "list.comments",
+      "list.creator_content",
+      "list.replies",
+      "read.content",
+      "read.subtitle",
+      "read.video_metadata",
+      "search.content",
+      "search.users",
+      "search.videos"
+    ]
+  },
+  {
+    "id": "kuaishou",
+    "name": "快手",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "短视频",
+      "生活",
+      "地域信息"
+    ],
+    "domains": [
+      "daily"
+    ],
+    "documented_actions": [
+      "list.comments",
+      "list.creator_content",
+      "list.replies",
+      "read.content",
+      "read.creator",
+      "read.video",
+      "search.content",
+      "search.videos"
+    ]
+  },
+  {
+    "id": "toutiao",
+    "name": "今日头条",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "新闻",
+      "社会讨论",
+      "生活信息"
+    ],
+    "domains": [
+      "daily"
+    ],
+    "documented_actions": [
+      "list.comments",
+      "list.creator_content",
+      "list.hot",
+      "list.own_creator_articles",
+      "list.recommended",
+      "read.article",
+      "read.content",
+      "read.video",
+      "search.content",
+      "search.users",
+      "search.web_index"
+    ]
+  },
+  {
+    "id": "wechat_mp",
+    "name": "微信公众号文章",
+    "region": "CN",
+    "priority": "P0",
+    "tags": [
+      "深度文章",
+      "商业",
+      "技术",
+      "政策解读"
+    ],
+    "domains": [
+      "finance",
+      "public_affairs",
+      "daily"
+    ],
+    "documented_actions": [
+      "list.account_articles",
+      "list.article_comments",
+      "list.article_replies",
+      "read.article",
+      "read.public_article",
+      "search.accounts",
+      "search.article_database",
+      "search.articles",
+      "search.public_article_index"
+    ]
+  },
+  {
+    "id": "wechat_channels",
+    "name": "微信视频号",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "视频",
+      "新闻",
+      "生活"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "list.creator_videos",
+      "read.video",
+      "search.users",
+      "search.videos",
+      "transcribe.video"
+    ]
+  },
+  {
+    "id": "tieba",
+    "name": "百度贴吧",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "兴趣社区",
+      "产品问题",
+      "长尾经验"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "list.comments",
+      "list.creator_content",
+      "list.forum_threads",
+      "list.replies",
+      "read.content",
+      "read.thread_floors",
+      "search.content",
+      "search.threads"
+    ]
+  },
+  {
+    "id": "csdn",
+    "name": "CSDN",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "编程",
+      "运维",
+      "技术文章"
+    ],
+    "domains": [
+      "programming"
+    ],
+    "documented_actions": [
+      "list.article_comments",
+      "list.user_articles",
+      "read.article",
+      "read.embedded_replies",
+      "read.user",
+      "search.blogs",
+      "search.content",
+      "search.forum",
+      "search.questions"
+    ]
+  },
+  {
+    "id": "juejin",
+    "name": "掘金",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "前端",
+      "后端",
+      "移动开发"
+    ],
+    "domains": [
+      "programming"
+    ],
+    "documented_actions": [
+      "list.article_comments",
+      "list.hot",
+      "list.pins",
+      "list.recommended",
+      "list.user_articles",
+      "read.article",
+      "read.user",
+      "search.articles"
+    ]
+  },
+  {
+    "id": "v2ex",
+    "name": "V2EX",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "开发者",
+      "硬件",
+      "产品体验",
+      "职场"
+    ],
+    "domains": [
+      "programming"
+    ],
+    "documented_actions": [
+      "list.hot",
+      "list.node_topics",
+      "list.topic_replies",
+      "read.node",
+      "read.topic"
+    ]
+  },
+  {
+    "id": "douban",
+    "name": "豆瓣",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "图书",
+      "电影",
+      "音乐",
+      "生活"
+    ],
+    "domains": [
+      "daily"
+    ],
+    "documented_actions": [
+      "list.user_reviews",
+      "read.subject",
+      "search.movie_book_music"
+    ]
+  },
+  {
+    "id": "xueqiu",
+    "name": "雪球",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "金融",
+      "投资讨论"
+    ],
+    "domains": [
+      "finance"
+    ],
+    "documented_actions": [
+      "list.following_feed",
+      "list.stock_discussion_posts",
+      "search.stocks"
+    ]
+  },
+  {
+    "id": "guba",
+    "name": "东方财富股吧",
+    "region": "CN",
+    "priority": "P2",
+    "tags": [
+      "股票讨论",
+      "投资社区"
+    ],
+    "domains": [
+      "finance"
+    ],
+    "documented_actions": [
+      "search.threads",
+      "list.topics",
+      "read.thread",
+      "list.comments",
+      "list.replies"
+    ]
+  },
+  {
+    "id": "eastmoney",
+    "name": "东方财富",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "行情",
+      "财经新闻",
+      "公告"
+    ],
+    "domains": [
+      "finance"
+    ],
+    "documented_actions": [
+      "list.announcements",
+      "list.newsflash",
+      "read.quote"
+    ]
+  },
+  {
+    "id": "36kr",
+    "name": "36氪",
+    "region": "CN",
+    "priority": "P1",
+    "tags": [
+      "科技商业",
+      "创业",
+      "融资"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "read.article",
+      "search.articles"
+    ]
+  },
+  {
+    "id": "cnblogs",
+    "name": "博客园",
+    "region": "CN",
+    "priority": "P2",
+    "tags": [
+      "编程",
+      ".NET",
+      "工程经验"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "search.articles"
+    ]
+  },
+  {
+    "id": "segmentfault",
+    "name": "SegmentFault 思否",
+    "region": "CN",
+    "priority": "P2",
+    "tags": [
+      "编程问答",
+      "技术文章"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "search.public_web_index"
+    ]
+  },
+  {
+    "id": "oschina",
+    "name": "开源中国",
+    "region": "CN",
+    "priority": "P2",
+    "tags": [
+      "开源软件",
+      "技术新闻",
+      "开发讨论"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "search.public_web_index"
+    ]
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "region": "Global",
+    "priority": "P0",
+    "tags": [
+      "编程",
+      "开源",
+      "AI"
+    ],
+    "domains": [
+      "programming"
+    ],
+    "documented_actions": [
+      "call.github_api",
+      "list.comments",
+      "read.discussions",
+      "read.files",
+      "read.issues",
+      "read.pull_requests",
+      "search.code",
+      "search.issues",
+      "search.pull_requests",
+      "search.repositories"
+    ]
+  },
+  {
+    "id": "reddit",
+    "name": "Reddit",
+    "region": "Global",
+    "priority": "P0",
+    "tags": [
+      "通用",
+      "编程",
+      "金融",
+      "生活"
+    ],
+    "domains": [
+      "programming",
+      "finance",
+      "public_affairs",
+      "daily"
+    ],
+    "documented_actions": [
+      "list.comments",
+      "list.replies",
+      "read.submission",
+      "search.submissions"
+    ]
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "region": "Global",
+    "priority": "P0",
+    "tags": [
+      "通用",
+      "教程",
+      "消费",
+      "时事"
+    ],
+    "domains": [
+      "daily"
+    ],
+    "documented_actions": [
+      "download.owned_or_editable_captions",
+      "extract.comments",
+      "extract.subtitles",
+      "list.comment_threads",
+      "list.replies",
+      "list.transcript_languages",
+      "read.transcript",
+      "read.video_metadata",
+      "search.videos"
+    ]
+  },
+  {
+    "id": "x",
+    "name": "X",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "时事",
+      "技术",
+      "金融",
+      "产品"
+    ],
+    "domains": [
+      "public_affairs"
+    ],
+    "documented_actions": [
+      "search.archive_posts",
+      "search.recent_posts"
+    ]
+  },
+  {
+    "id": "hacker_news",
+    "name": "Hacker News",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "编程",
+      "创业",
+      "技术"
+    ],
+    "domains": [
+      "programming"
+    ],
+    "documented_actions": [
+      "list.top_stories",
+      "read.comment_tree",
+      "read.item"
+    ]
+  },
+  {
+    "id": "stack_exchange",
+    "name": "Stack Exchange / Stack Overflow",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "编程",
+      "专业问答",
+      "通用"
+    ],
+    "domains": [
+      "programming"
+    ],
+    "documented_actions": [
+      "list.comments",
+      "read.answers",
+      "read.questions",
+      "search.questions"
+    ]
+  },
+  {
+    "id": "hugging_face",
+    "name": "Hugging Face",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "AI",
+      "模型",
+      "数据集",
+      "编程"
+    ],
+    "domains": [
+      "programming",
+      "academic"
+    ],
+    "documented_actions": [
+      "list.repo_discussions",
+      "read.discussion_details",
+      "read.discussion_thread"
+    ]
+  },
+  {
+    "id": "discourse",
+    "name": "Discourse 实例",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "编程",
+      "产品",
+      "专业社区"
+    ],
+    "domains": [
+      "programming"
+    ],
+    "documented_actions": [
+      "list.topic_posts",
+      "read.posts",
+      "read.topic",
+      "search.topics"
+    ]
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "用户指定社区",
+      "编程",
+      "游戏",
+      "产品"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "read.channel_messages",
+      "read.message",
+      "read.message_references",
+      "search.guild_messages"
+    ]
+  },
+  {
+    "id": "bluesky",
+    "name": "Bluesky",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "科技",
+      "时事",
+      "社区"
+    ],
+    "domains": [
+      "public_affairs"
+    ],
+    "documented_actions": []
+  },
+  {
+    "id": "mastodon",
+    "name": "Mastodon",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "科技",
+      "时事",
+      "社区"
+    ],
+    "domains": [
+      "public_affairs"
+    ],
+    "documented_actions": [
+      "read.status",
+      "read.thread_context",
+      "search.accounts_or_hashtags",
+      "search.statuses_conditional"
+    ]
+  },
+  {
+    "id": "medium",
+    "name": "Medium",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "专业文章",
+      "生活",
+      "科技"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "read.profile_feed",
+      "read.publication_feed",
+      "read.tag_feed"
+    ]
+  },
+  {
+    "id": "substack",
+    "name": "Substack",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "独立媒体",
+      "金融",
+      "政治",
+      "科技"
+    ],
+    "domains": [],
+    "documented_actions": [
+      "read.publication_feed"
+    ]
+  },
+  {
+    "id": "mediawiki",
+    "name": "Wikipedia / MediaWiki",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "通用",
+      "背景知识",
+      "术语"
+    ],
+    "domains": [
+      "academic"
+    ],
+    "documented_actions": [
+      "parse.page",
+      "query.pages",
+      "search.pages"
+    ]
+  },
+  {
+    "id": "sec_edgar",
+    "name": "SEC EDGAR",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "金融",
+      "上市公司",
+      "原始披露"
+    ],
+    "domains": [
+      "finance"
+    ],
+    "documented_actions": [
+      "read.filer_submissions",
+      "read.xbrl_company_concepts",
+      "read.xbrl_company_facts",
+      "read.xbrl_frames"
+    ]
+  },
+  {
+    "id": "fred",
+    "name": "FRED",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "金融",
+      "宏观经济"
+    ],
+    "domains": [
+      "finance"
+    ],
+    "documented_actions": [
+      "search.series"
+    ]
+  },
+  {
+    "id": "world_bank",
+    "name": "World Bank Indicators",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "宏观经济",
+      "发展",
+      "公共政策"
+    ],
+    "domains": [
+      "finance",
+      "public_affairs"
+    ],
+    "documented_actions": [
+      "filter.date_range",
+      "list.countries",
+      "paginate.results",
+      "query.indicator_series"
+    ]
+  },
+  {
+    "id": "congress_gov",
+    "name": "Congress.gov",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "美国公共政策",
+      "立法",
+      "原始材料"
+    ],
+    "domains": [
+      "public_affairs"
+    ],
+    "documented_actions": [
+      "list.bills",
+      "read.bill_metadata",
+      "read.member_metadata"
+    ]
+  },
+  {
+    "id": "federal_register",
+    "name": "Federal Register",
+    "region": "Global",
+    "priority": "P1",
+    "tags": [
+      "美国公共政策",
+      "监管",
+      "原始材料"
+    ],
+    "domains": [
+      "public_affairs"
+    ],
+    "documented_actions": []
+  },
+  {"id": "crossref", "name": "Crossref", "region": "Global", "priority": "P2", "tags": ["学术", "DOI"], "domains": ["academic"], "documented_actions": ["search.works", "read.work"]},
+  {"id": "openalex", "name": "OpenAlex", "region": "Global", "priority": "P2", "tags": ["学术", "文献"], "domains": ["academic"], "documented_actions": ["search.works", "read.work"]},
+  {"id": "arxiv", "name": "arXiv", "region": "Global", "priority": "P2", "tags": ["预印本", "学术"], "domains": ["academic"], "documented_actions": ["search.works", "read.work"]},
+  {"id": "pubmed", "name": "PubMed", "region": "Global", "priority": "P2", "tags": ["医学", "学术"], "domains": ["academic"], "documented_actions": ["search.works", "read.work"]}
+]

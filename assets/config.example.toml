@@ -1,0 +1,78 @@
+# Copy to your own configuration directory. Store references, not secret values.
+regions = ["CN", "Global"]
+# Choose sources with setup --sources; category selection never enables sources.
+# The v3 profile supplies the effective allowlist; legacy enabled_sources is not consent.
+# Optional credentials below are deferred until public access explicitly requires them.
+hard_disabled_sources = []
+web_provider = "host_web"
+
+[limits]
+max_sources_per_wave = 3
+max_waves = 2
+max_backend_calls = 12
+results_per_source = 5
+read_items = 5
+comments_per_item = 20
+
+[sources.github]
+routes = ["github_api"]
+token_env = "GITHUB_TOKEN"
+
+[sources.youtube]
+routes = ["data_api", "transcript_api", "host_browser"]
+api_key_env = "YOUTUBE_API_KEY"
+transcript_languages = ["zh-Hans", "zh", "en"]
+
+[sources.reddit]
+routes = ["reddit_oauth", "host_browser"]
+client_id_env = "REDDIT_CLIENT_ID"
+client_secret_env = "REDDIT_CLIENT_SECRET"
+user_agent_env = "REDDIT_USER_AGENT"
+
+[sources.xiaohongshu]
+routes = ["xiaohongshu_mcp", "opencli", "host_browser"]
+
+[sources.douyin]
+routes = ["opencli", "host_browser"]
+
+[sources.wechat_mp]
+routes = ["opencli", "public_html", "host_browser"]
+
+[sources.discourse]
+# base_url = "https://forum.example.org"
+
+[sources.website]
+# Add only domains the user explicitly classifies as China-network sources.
+# china_domains = ["example.cn"]
+
+[sources.rss]
+# china_domains = ["example.cn"]
+
+[sources.substack]
+# publication_url = "https://example.substack.com/"
+
+[sources.discord]
+# Supply IDs for one authorized community and channel; this scopes all Discord actions.
+# guild_id = "123456789012345678"
+# channel_id = "234567890123456789"
+token_env = "DISCORD_BOT_TOKEN"
+
+[sources.mastodon]
+base_url = "https://mastodon.social"
+token_env = "MASTODON_ACCESS_TOKEN"
+
+[sources.congress_gov]
+api_key_env = "CONGRESS_API_KEY"
+
+[sources.fred]
+api_key_env = "FRED_API_KEY"
+
+[sources.sec_edgar]
+user_agent_env = "SEC_EDGAR_USER_AGENT"
+
+[sources.mediawiki]
+base_url = "https://en.wikipedia.org"
+api_path = "/w/api.php"
+
+[providers.searxng]
+# base_url = "https://search.example.org"

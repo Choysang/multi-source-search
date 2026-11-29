@@ -1,0 +1,46 @@
+{
+  "id": "stack_exchange",
+  "name": "Stack Exchange / Stack Overflow",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "编程",
+    "专业问答",
+    "通用"
+  ],
+  "recommendation_status": "official_public_adapter",
+  "route_summary": "复用官方公开 API，站点通过 site 参数配置；问题、答案、评论分别读取。",
+  "routes": [
+    {
+      "provider": "Stack Exchange API",
+      "transport": "HTTP API",
+      "credentials": "公开读取可匿名；API key/OAuth 根据额度和动作选配",
+      "verified_actions": [
+        "search.questions",
+        "read.questions",
+        "read.answers",
+        "list.comments"
+      ],
+      "limits": [
+        "响应 body 字段取决于 filter，应显式请求所需正文",
+        "尊重返回的 quota/backoff 与分页边界",
+        "评论结构不等同于任意深度回复树"
+      ],
+      "evidence_urls": [
+        "https://api.stackexchange.com/docs",
+        "https://api.stackexchange.com/docs/advanced-search",
+        "https://api.stackexchange.com/docs/authentication"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "stack_exchange_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "不同站点/自定义 filter 输出未实测"
+  ],
+  "integration_status": "official_api_implemented"
+}

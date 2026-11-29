@@ -1,0 +1,68 @@
+{
+  "id": "tieba",
+  "name": "百度贴吧",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "兴趣社区",
+    "产品问题",
+    "长尾经验"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "适合补充长尾真实用户讨论，深评论用更完整后端",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "local browser CLI",
+      "credentials": "Chrome会话，适配器标COOKIE",
+      "verified_actions": [
+        "search.threads",
+        "read.thread_floors",
+        "list.forum_threads"
+      ],
+      "limits": [
+        "search当前仅允许第1页；read按page读取楼层；楼层回复不等于楼中楼全部回复"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/tieba/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/tieba/read.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/tieba/posts.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "MediaCrawler",
+      "transport": "local Python/Playwright or Chrome CDP",
+      "credentials": "本地平台登录态；按平台支持二维码/手机/cookie；无平台开发者 API Key",
+      "verified_actions": [
+        "search.content",
+        "read.content",
+        "list.comments",
+        "list.replies",
+        "list.creator_content"
+      ],
+      "limits": [
+        "README支持表列明7平台；评论需启用ENABLE_GET_COMMENTS；不同平台返回字段/分页需接入时试验；README明确非商业用途条件，不能默认作为商业产品内置后端"
+      ],
+      "evidence_urls": [
+        "https://github.com/NanmiCoder/MediaCrawler",
+        "https://github.com/NanmiCoder/MediaCrawler/tree/ded4273a64373004f855c38b34fa8e457e9197e4/media_platform"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "mediacrawler",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "OpenCLI楼中楼未核实；帖子与吧内列表URL/ID规范需要适配"
+  ],
+  "integration_status": "opencli_adapter_and_host_browser_handoff"
+}

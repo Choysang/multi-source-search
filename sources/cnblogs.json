@@ -1,0 +1,39 @@
+{
+  "id": "cnblogs",
+  "name": "博客园",
+  "region": "CN",
+  "priority": "P2",
+  "tags": [
+    "编程",
+    ".NET",
+    "工程经验"
+  ],
+  "recommendation_status": "candidate_adapter",
+  "route_summary": "公开文章与网页索引可用；登录后文章可见评论和引用回复可交接宿主浏览器。",
+  "routes": [
+    {
+      "provider": "bb-browser / bb-sites",
+      "transport": "CLI + MCP browser adapter",
+      "credentials": "浏览器上下文；具体cnblogs适配认证待核",
+      "verified_actions": [
+        "search.articles"
+      ],
+      "limits": [
+        "项目作者README在Dev平台列表列cnblogs与search；本轮未读单动作代码，不能列已验收；官方cnblogs/cli用途也不能从名称推断全站搜索"
+      ],
+      "evidence_urls": [
+        "https://github.com/epiral/bb-browser"
+      ],
+      "verification": "project_docs_reviewed",
+      "live_tested": false,
+      "id": "bb_browser_bb_sites",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "宿主索引发现和公开文章已实测；登录后验证一篇文章的可见评论及引用回复。原生搜索此前出现人机验证，未绕过；评论完整分页和其他文章权限未验证。"
+  ],
+  "integration_status": "public_html_index_and_host_browser_discussions"
+}

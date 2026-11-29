@@ -1,0 +1,116 @@
+{
+  "id": "toutiao",
+  "name": "今日头条",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "新闻",
+    "社会讨论",
+    "生活信息"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "站内内容搜索、文章、可见评论和展开回复可交接宿主浏览器。",
+  "routes": [
+    {
+      "provider": "RedFox toutiao MCP",
+      "transport": "local MCP wrapper / HTTP MCP over hosted API",
+      "credentials": "REDFOX_API_KEY",
+      "verified_actions": [
+        "search.content",
+        "read.content",
+        "list.comments",
+        "search.users",
+        "list.creator_content"
+      ],
+      "limits": [
+        "精确端点POST /story/api/toutiao/searchWork、workDetail、workComment、searchAccount、userWorkList；评论带offset；二级回复与全量覆盖未核实"
+      ],
+      "evidence_urls": [
+        "https://github.com/redfox-data/redfox-mcp/blob/30345c422b26c228da8d1a6f3674e1552de3da81/packages/redfox-toutiao-mcp/src/redfox_toutiao_mcp/server.py",
+        "https://github.com/redfox-data/redfox-mcp"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "redfox",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "agent-webtool Toutiao adapter",
+      "transport": "HTTP web search adapter",
+      "credentials": "无API Key",
+      "verified_actions": [
+        "search.web_index"
+      ],
+      "limits": [
+        "访问so.toutiao.com/search?keyword=并解析.result-content；属于头条搜索网页索引，不保证只返回头条原生内容；不含评论读取"
+      ],
+      "evidence_urls": [
+        "https://github.com/semicoder-dev/agent-webtool/blob/main/src/core/engines/toutiao.ts"
+      ],
+      "verification": "code_reviewed",
+      "live_tested": false,
+      "id": "agent_webtool_toutiao_adapter",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "OpenCLI",
+      "transport": "local browser CLI",
+      "credentials": "hot/recommend视动作；articles需mp.toutiao.com创作者登录",
+      "verified_actions": [
+        "list.hot",
+        "list.recommended",
+        "list.own_creator_articles"
+      ],
+      "limits": [
+        "toutiao articles是自有创作者后台文章及指标，不是全站关键词搜索；当前树未见search"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/toutiao/hot.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/toutiao/recommend.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/toutiao/articles.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "TikHub",
+      "transport": "hosted HTTP API or MCP",
+      "credentials": "TIKHUB_API_KEY",
+      "verified_actions": [
+        "read.article",
+        "read.video",
+        "list.comments"
+      ],
+      "limits": [
+        "本轮只核实按作品 ID 读取；没有核实头条通用关键词搜索。"
+      ],
+      "evidence_urls": [
+        "https://github.com/TikHub/TikHub-API-Python-SDK/blob/main/docs/reference.md"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "endpoint_examples": {
+        "read.article": "GET /api/v1/toutiao/app/get_article_info",
+        "read.video": "GET /api/v1/toutiao/app/get_video_info",
+        "list.comments": "GET /api/v1/toutiao/app/get_comments"
+      },
+      "id": "tikhub",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "浏览器已验证一篇文章的可见评论和展开回复；页面未暴露准确父评论 ID，完整分页及其他文章权限未验证。",
+    "TikHub当前头条通用内容搜索端点本轮未证实，不能从抖音指数app_name=toutiao推断；RedFox二级回复未核实"
+  ],
+  "integration_status": "host_browser_handoff_implemented"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "arxiv", "name": "arXiv", "region": "Global", "priority": "P2",
+  "tags": ["学术", "预印本", "计算机科学"],
+  "route_summary": "通过官方 Atom API 搜索预印本并按 ID 读取摘要。",
+  "routes": [{"id": "arxiv_api", "provider": "arXiv API", "transport": "public HTTPS",
+    "credentials": "公开访问，无需 Key", "verified_actions": ["search.works", "read.work"],
+    "limits": ["返回预印本元数据与摘要，不声称下载全文"],
+    "evidence_urls": ["https://info.arxiv.org/help/api/user-manual.html"],
+    "verification": "official_docs_and_public_api", "live_tested": true, "live_tested_at": "2026-11-09", "live_tested_actions": ["search.works", "read.work"]}],
+  "runtime_routes": [{"id": "arxiv_api", "module": "academic", "actions": ["search.works", "read.work"]}]
+}

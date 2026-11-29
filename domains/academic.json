@@ -1,0 +1,20 @@
+{
+  "id": "academic",
+  "name": "学术与专业",
+  "sources": [
+    "crossref",
+    "openalex",
+    "arxiv",
+    "pubmed",
+    "mediawiki",
+    "hugging_face"
+  ],
+  "templates": [
+    "website",
+    "rss"
+  ],
+  "intent_hints": [
+    "按论文题名 DOI 作者 主题检索，再取可见全文。"
+  ],
+  "suggested_extensions": []
+}

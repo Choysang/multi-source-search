@@ -1,0 +1,29 @@
+{
+  "id": "public_affairs",
+  "name": "政治与公共事务",
+  "sources": [
+    "congress_gov",
+    "federal_register",
+    "world_bank",
+    "weibo",
+    "wechat_mp",
+    "x",
+    "reddit",
+    "bluesky",
+    "mastodon"
+  ],
+  "templates": [
+    "website",
+    "rss"
+  ],
+  "intent_hints": [
+    "政策和事件优先原文与原始发布机关。",
+    "问公众反应时再增加相应地区社区。"
+  ],
+  "suggested_extensions": [
+    "政府与议会网站",
+    "GovInfo",
+    "EUR-Lex",
+    "Regulations.gov"
+  ]
+}

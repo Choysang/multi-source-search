@@ -1,0 +1,47 @@
+{
+  "id": "discourse",
+  "name": "Discourse 实例",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "编程",
+    "产品",
+    "专业社区"
+  ],
+  "recommendation_status": "generic_official_adapter",
+  "route_summary": "使用可配置 base_url 的通用论坛适配器；每个实例单独探测匿名/授权能力。",
+  "routes": [
+    {
+      "provider": "Discourse API",
+      "transport": "HTTP JSON API",
+      "credentials": "匿名读取/搜索依实例设置；需要时 Api-Key + Api-Username",
+      "verified_actions": [
+        "search.topics",
+        "read.topic",
+        "read.posts",
+        "list.topic_posts"
+      ],
+      "limits": [
+        "不能由一个公开实例推定所有实例匿名可用",
+        "帖子列表可能分页；结果及父回复关系受当前实例可见范围与返回窗口限制",
+        "已在 meta.discourse.org 验证匿名搜索、话题和可见帖子；不代表其他实例配置相同"
+      ],
+      "evidence_urls": [
+        "https://docs.discourse.org/",
+        "https://meta.discourse.org/t/fetch-all-posts-from-a-topic-using-the-api/260886"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": true,
+      "live_tested_at": "2026-11-09",
+      "live_tested_actions": ["search.topics", "read.topic", "list.topic_posts"],
+      "id": "discourse_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "仅在 meta.discourse.org 验证匿名搜索、话题和帖子分页；其他实例的权限、搜索频率及 stream 完整性仍需分别核验。"
+  ],
+  "integration_status": "instance_api_implemented_configuration_required"
+}

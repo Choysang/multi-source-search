@@ -1,0 +1,28 @@
+{
+  "id": "finance",
+  "name": "金融",
+  "sources": [
+    "sec_edgar",
+    "fred",
+    "world_bank",
+    "xueqiu",
+    "eastmoney",
+    "guba",
+    "reddit",
+    "wechat_mp"
+  ],
+  "templates": [
+    "website",
+    "rss"
+  ],
+  "intent_hints": [
+    "公告和指标选择原始资料；讨论意图才优先社区。",
+    "公司代码、市场、币种和时间口径分开。"
+  ],
+  "suggested_extensions": [
+    "巨潮官方数据服务",
+    "交易所公告",
+    "公司 IR",
+    "Tushare"
+  ]
+}

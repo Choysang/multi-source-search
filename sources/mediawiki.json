@@ -1,0 +1,43 @@
+{
+  "id": "mediawiki",
+  "name": "Wikipedia / MediaWiki",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "通用",
+    "背景知识",
+    "术语"
+  ],
+  "recommendation_status": "generic_official_adapter",
+  "route_summary": "通过 wiki base_url 使用 Action API；公开 wiki 与私有实例配置分开。",
+  "routes": [
+    {
+      "provider": "MediaWiki Action API",
+      "transport": "HTTP API",
+      "credentials": "公共 wiki 通常公开读取；实例可另设认证",
+      "verified_actions": [
+        "search.pages",
+        "query.pages",
+        "parse.page"
+      ],
+      "limits": [
+        "Talk 是独立页面，不能假定存在统一评论树 API",
+        "私有 wiki 的认证与插件可能改变 API 能力"
+      ],
+      "evidence_urls": [
+        "https://www.mediawiki.org/wiki/API%3AFAQ",
+        "https://www.mediawiki.org/wiki/API%3ATutorial/en"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "mediawiki_action_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "目标 wiki 的实际认证、速率/输出格式未探测"
+  ],
+  "integration_status": "official_api_implemented"
+}

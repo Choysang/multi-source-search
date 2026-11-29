@@ -1,0 +1,49 @@
+{
+  "id": "mastodon",
+  "name": "Mastodon",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "科技",
+    "时事",
+    "社区"
+  ],
+  "recommendation_status": "instance_scoped_official_adapter",
+  "route_summary": "按实例配置 URL 和可选 OAuth；发现与线程读取各自探测能力。",
+  "routes": [
+    {
+      "provider": "Mastodon API",
+      "transport": "HTTP API",
+      "credentials": "公开 status/context 可匿名；全文状态检索需要认证与实例后端支持",
+      "verified_actions": [
+        "search.accounts_or_hashtags",
+        "search.statuses_conditional",
+        "read.status",
+        "read.thread_context"
+      ],
+      "limits": [
+        "全文状态检索依赖 Elasticsearch 后端与 authenticated request",
+        "context 匿名返回范围有限，OAuth read:statuses 可扩大范围",
+        "实例可见/已知内容不等同全网络",
+        "当前文档描述 4.5 缺失回复异步刷新，不能把首个响应当完整线程"
+      ],
+      "evidence_urls": [
+        "https://docs.joinmastodon.org/methods/search/",
+        "https://docs.joinmastodon.org/methods/statuses/"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "mastodon_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "目标实例实际版本、搜索后端、权限与异步刷新能力未实测"
+  ],
+  "integration_status": "instance_status_and_context_api_implemented",
+  "runtime_routes": [
+    {"id": "mastodon_api", "module": "mastodon", "actions": ["search.statuses", "read.status", "list.comments", "list.replies"]}
+  ]
+}

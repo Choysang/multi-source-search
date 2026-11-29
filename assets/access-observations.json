@@ -1,0 +1,860 @@
+{
+  "baidu_web": {
+    "checked_on": "2026-11-10",
+    "anonymous_search": "可，网页索引",
+    "anonymous_text": "仅摘要；目标另读",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "样本无需登录",
+    "scope_notes": "网页索引不是平台站内数据库。",
+    "summary": "搜索：可，网页索引（2026-11-10样本）"
+  },
+  "yandex_web": {
+    "checked_on": "2026-11-10",
+    "anonymous_search": "人机验证受阻",
+    "anonymous_text": "目标另读",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "未证明需要账号；验证码未处理",
+    "scope_notes": "保留候选，不自动推荐。",
+    "summary": "搜索：人机验证受阻（2026-11-10样本）"
+  },
+  "xiaohongshu": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "本次需登录",
+    "anonymous_text": "公开推荐笔记可读",
+    "anonymous_comments": "部分可读",
+    "authentication_notes": "关键词搜索；查看全部评论",
+    "scope_notes": "本环境跳转 RedNote；公开单篇可读不代表站内发现已可用。视频口播和图片 OCR 未验。",
+    "summary": "提交搜索出现登录弹框；会话复用连接超时（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.notes",
+        "checked_on": "2026-11-16",
+        "status": "login_prompt_no_results_observed",
+        "access_phase": "anonymous",
+        "scope": "rednote_redirect_from_xiaohongshu",
+        "session_retry": "unverified_browser_control_timeout"
+      }
+    ]
+  },
+  "douyin": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "本次需登录",
+    "anonymous_text": "视频页面说明可读",
+    "anonymous_comments": "部分可读",
+    "authentication_notes": "关键词搜索；互动提示登录，更多读取按页面判断",
+    "scope_notes": "已知视频可匿名读说明、AI章节和部分评论；不是视频口播全文，未验证全部回复。",
+    "summary": "搜索：本次需登录（2026-11-13样本）"
+  },
+  "weibo": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "本次需登录",
+    "anonymous_text": "已知公开帖可读",
+    "anonymous_comments": "部分可读，有过滤",
+    "authentication_notes": "关键词搜索；完整讨论范围未验",
+    "scope_notes": "搜索提交跳登录页；同一公开帖正文和实际评论免登录。",
+    "summary": "搜索：本次需登录（2026-11-13样本）"
+  },
+  "zhihu": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "未成功，显示登录提示",
+    "anonymous_text": "已知公开回答可读",
+    "anonymous_comments": "样本两条可读",
+    "authentication_notes": "站内搜索受登录提示；限权内容逐条判断",
+    "scope_notes": "搜索页还显示无相关内容，不能当作真实零结果；已知回答关闭可关闭的弹窗后可读。",
+    "summary": "搜索：未成功，显示登录提示（2026-11-13样本）"
+  },
+  "bilibili": {
+    "checked_on": "2026-11-10",
+    "anonymous_search": "可",
+    "anonymous_text": "视频页面说明可读",
+    "anonymous_comments": "部分可读",
+    "authentication_notes": "样本更多评论、完整播放提示登录",
+    "scope_notes": "字幕及其他视频条件未验；部分回复预览不代表全量。",
+    "summary": "搜索：可（2026-11-10样本）"
+  },
+  "kuaishou": {
+    "checked_on": "2026-11-08/09，11-13",
+    "anonymous_search": "未通过：本轮页面超时；旧搜索空白",
+    "anonymous_text": "仅历史推荐视频页面可读",
+    "anonymous_comments": "仅历史推荐样本可读",
+    "authentication_notes": "登录是否补足搜索未知；用户已跳过",
+    "scope_notes": "不能把超时、空白当零结果或登录必然能解决。",
+    "summary": "搜索：未通过：本轮页面超时；旧搜索空白（2026-11-08/09，11-13样本）"
+  },
+  "toutiao": {
+    "checked_on": "2026-11-10",
+    "anonymous_search": "可，需选只看头条",
+    "anonymous_text": "样本文章可读",
+    "anonymous_comments": "可见评论可读",
+    "authentication_notes": "样本无需登录",
+    "scope_notes": "另一篇有可见展开回复；不承诺全部历史。",
+    "summary": "搜索：可，需选只看头条（2026-11-10样本）"
+  },
+  "wechat_mp": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "搜狗微信索引可用",
+    "anonymous_text": "浏览器站点安全策略受阻",
+    "anonymous_comments": "未验证",
+    "authentication_notes": "未证明登录能解决原文阻断",
+    "scope_notes": "搜狗索引不是微信站内全量搜索；未换路线绕过阻断。",
+    "summary": "搜索：搜狗微信索引可用（2026-11-13样本）"
+  },
+  "wechat_channels": {
+    "checked_on": "2026-11-09",
+    "anonymous_search": "无已验证匿名路线",
+    "anonymous_text": "无已验证匿名路线",
+    "anonymous_comments": "无已验证匿名路线",
+    "authentication_notes": "当前微信桌面路线需要可用登录会话",
+    "scope_notes": "此前复用微信会话完成搜索、作品文字、可见评论及回复；不退出账户做匿名实验。",
+    "summary": "搜索：无已验证匿名路线（2026-11-09样本）"
+  },
+  "tieba": {
+    "checked_on": "2026-11-08",
+    "anonymous_search": "可",
+    "anonymous_text": "主题及楼层可读",
+    "anonymous_comments": "楼层和部分楼中楼可读",
+    "authentication_notes": "样本无需；更多回复未验",
+    "scope_notes": "不能把楼中楼预览当完整展开。",
+    "summary": "搜索：可（2026-11-08样本）"
+  },
+  "csdn": {
+    "checked_on": "2026-11-08，11-13",
+    "anonymous_search": "匿名站点接口可用",
+    "anonymous_text": "部分文章历史可读；本轮同帖被安全验证拦截",
+    "anonymous_comments": "匿名站点接口可读",
+    "authentication_notes": "当前阻断是安全验证，不能归因为需登录",
+    "scope_notes": "本轮同一搜索结果评论有文字，正文链路未通过；站点接口非已证实的官方开放 API。",
+    "summary": "博客搜索免登录；正文安全验证已跳过（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.blogs",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "site_blog_search",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      }
+    ]
+  },
+  "juejin": {
+    "checked_on": "2026-11-14",
+    "anonymous_search": "宿主站内搜索免登录",
+    "anonymous_text": "同篇正文可读",
+    "anonymous_comments": "同篇非空评论可读",
+    "authentication_notes": "当前读取样本无需；发表评论要求登录",
+    "scope_notes": "搜索先显示骨架，加载后有结果；CLI 尚未封装该站内关键词搜索。",
+    "summary": "正文、评论免登录复验；关键词见11-14样本",
+    "latest_checks": [
+      {
+        "action": "read.article",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_page",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      },
+      {
+        "action": "list.comments",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "visible_top_level_comments",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      }
+    ]
+  },
+  "v2ex": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "节点列表可用；CLI关键词检索未接",
+    "anonymous_text": "公开话题可读",
+    "anonymous_comments": "公开回复可读",
+    "authentication_notes": "这些公开读取无需登录",
+    "scope_notes": "节点快照不等于关键词搜索或全部历史。",
+    "summary": "节点列表、话题和回复免登录；关键词入口未接（11-16）",
+    "latest_checks": [
+      {
+        "action": "list.topics",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "node_recent_snapshot",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      },
+      {
+        "action": "read.topic",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_topic",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      },
+      {
+        "action": "list.comments",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_replies_snapshot",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      }
+    ]
+  },
+  "douban": {
+    "checked_on": "2026-11-08/10",
+    "anonymous_search": "图书、小组讨论可搜索",
+    "anonymous_text": "部分条目/话题可读",
+    "anonymous_comments": "部分短评/小组评论可读",
+    "authentication_notes": "部分小组话题需登录或成员权限",
+    "scope_notes": "匿名与已登录成功样本均存在，按具体小组/话题判断。",
+    "summary": "搜索：图书、小组讨论可搜索（2026-11-08/10样本）"
+  },
+  "xueqiu": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "股票与讨论搜索可用",
+    "anonymous_text": "同一帖可读",
+    "anonymous_comments": "部分可读",
+    "authentication_notes": "查看更多评论内容需要登录",
+    "scope_notes": "此前将登录会话成功与匿名能力混合，本轮已用独立浏览器补证。",
+    "summary": "搜索：股票与讨论搜索可用（2026-11-13样本）"
+  },
+  "guba": {
+    "checked_on": "2026-11-14",
+    "anonymous_search": "宿主搜帖免登录",
+    "anonymous_text": "同一命中帖正文可读",
+    "anonymous_comments": "同帖两条可见评论可读",
+    "authentication_notes": "查看全部评论内容需要登录",
+    "scope_notes": "网站关键词搜索已实测；CLI仍只封装六位代码列表。关键词命中与正文评论样本不同，不冒充同帖完整链路。",
+    "summary": "列表、正文免登录复验；关键词和评论见11-14样本",
+    "latest_checks": [
+      {
+        "action": "list.topics",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "stock_forum_first_page_snapshot",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.thread",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_thread_html",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "eastmoney": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "第一方网页搜索可用；接口另有列表",
+    "anonymous_text": "行情快照、公告列表及快讯可读",
+    "anonymous_comments": "不适用，股吧另列",
+    "authentication_notes": "这些公开动作无需登录",
+    "scope_notes": "快照不保证实时；公告列表不等于公告原文，第一方搜索不是新增CLI关键词接口。",
+    "summary": "行情、公告和快讯免登录；股吧另列（11-16）",
+    "latest_checks": [
+      {
+        "action": "read.quote",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_quote_snapshot",
+        "item_count": 1,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "list.announcements",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "exchange_announcement_list",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "list.newsflash",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "newsflash_feed",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      }
+    ]
+  },
+  "36kr": {
+    "checked_on": "2026-11-08/09",
+    "anonymous_search": "可",
+    "anonymous_text": "公开文章可读",
+    "anonymous_comments": "未验证成功",
+    "authentication_notes": "仅见登录参与讨论提示，不能判定读评论必须登录",
+    "scope_notes": "评论条目未读到；OpenCLI正文另有800字符截断。",
+    "summary": "搜索：可（2026-11-08/09样本）"
+  },
+  "cnblogs": {
+    "checked_on": "2026-11-13；搜索11-08",
+    "anonymous_search": "历史站内搜索遇人机验证",
+    "anonymous_text": "样本公开文章可读",
+    "anonymous_comments": "该文要求登录",
+    "authentication_notes": "读取该文评论",
+    "scope_notes": "页面明确写登录后才能查看或发表评论；此前用户登录后可读8条，本轮显示14条但未取得14条。",
+    "summary": "搜索：历史站内搜索遇人机验证（2026-11-13；搜索11-08样本）"
+  },
+  "segmentfault": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "站内搜索可用",
+    "anonymous_text": "同一文章可读",
+    "anonymous_comments": "同一文章评论可读",
+    "authentication_notes": "当前读取样本无需登录",
+    "scope_notes": "已从站内搜索进入同篇文章并见非空评论。",
+    "summary": "搜索：站内搜索可用（2026-11-13样本）"
+  },
+  "oschina": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "本次无可靠命中",
+    "anonymous_text": "公开文章可读",
+    "anonymous_comments": "样本一条可读",
+    "authentication_notes": "未确认搜索需要登录；公开文章/评论样本无需",
+    "scope_notes": "搜索python显示0结果/0毫秒；不能排除加载或服务问题。文章从主页链接发现。",
+    "summary": "搜索：本次无可靠命中（2026-11-13样本）"
+  },
+  "github": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "公开Issue可；代码API需认证",
+    "anonymous_text": "公开Issue正文可；仓库元数据可",
+    "anonymous_comments": "Issue评论可读",
+    "authentication_notes": "代码搜索API、私有访问需认证",
+    "scope_notes": "本轮匿名Issue链路成功，代码搜索实际HTTP401；仓库文件和Discussions未封装。",
+    "summary": "本轮匿名API返回403，已跳过，不推断为需登录（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.issues",
+        "checked_on": "2026-11-16",
+        "status": "access_denied",
+        "access_phase": "anonymous",
+        "scope": null,
+        "item_count": 0,
+        "nonempty_text_items": 0
+      }
+    ]
+  },
+  "reddit": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "本轮人机验证受阻",
+    "anonymous_text": "本轮匿名未验证成功",
+    "anonymous_comments": "本轮匿名未验证成功",
+    "authentication_notes": "当前需处理验证；官方API另需OAuth",
+    "scope_notes": "历史浏览器会话完成过搜索/评论，但不证明本轮匿名可用；未解验证码。",
+    "summary": "搜索：本轮人机验证受阻（2026-11-13样本）"
+  },
+  "youtube": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "视频说明和本视频字幕可读",
+    "anonymous_comments": "可见评论可读",
+    "authentication_notes": "样本无需；Data API另需Key",
+    "scope_notes": "同一视频导出en-CA字幕35835字节，不代表每个视频有字幕或全部195条评论已取得。",
+    "summary": "搜索：可（2026-11-13样本）"
+  },
+  "x": {
+    "checked_on": "2026-11-13；登录后11-09",
+    "anonymous_search": "本次需登录",
+    "anonymous_text": "匿名未验；历史登录后可读",
+    "anonymous_comments": "匿名未验；历史登录后可读",
+    "authentication_notes": "站内关键词搜索；其他动作匿名范围待验",
+    "scope_notes": "已有授权Chrome成功证据保留，未要求用户重新扫码。",
+    "summary": "搜索：本次需登录（2026-11-13；登录后11-09样本）"
+  },
+  "hacker_news": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "站内帖文/元数据可读；外链另读",
+    "anonymous_comments": "站内评论可读",
+    "authentication_notes": "公开样本无需登录",
+    "scope_notes": "搜索是HN索引；外链新闻原文不在该读取结果中。",
+    "summary": "搜索和站内评论免登录；外链正文另读（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.stories",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "search_index",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.item",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public",
+        "item_count": 1,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "list.comments",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "direct_children",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      }
+    ]
+  },
+  "stack_exchange": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "问题和答案可读",
+    "anonymous_comments": "样本评论可读",
+    "authentication_notes": "公开样本无需登录",
+    "scope_notes": "站点和分页以实际响应为准。",
+    "summary": "公开问题、答案和评论免登录（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.questions",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "site_public",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.question",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "site_public",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      },
+      {
+        "action": "list.comments",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "site_public",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      },
+      {
+        "action": "list.answers",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "site_public",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "hugging_face": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "公开仓库可搜索",
+    "anonymous_text": "仓库元数据、公开讨论首帖可读",
+    "anonymous_comments": "公开讨论留言可读",
+    "authentication_notes": "私有/受限仓库需相应授权，未验",
+    "scope_notes": "评论包含首帖；一条原始讨论正文为空，另核验非空留言。模型卡与数据文件全文未封装。",
+    "summary": "公开仓库元数据、讨论免登录；私有资源另授权（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.datasets",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_dataset_metadata",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.dataset",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_dataset_metadata",
+        "item_count": 1,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "list.discussions",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_dataset_discussions",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.discussion",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_discussion_opening",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      },
+      {
+        "action": "list.comments",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_discussion_comments",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "discourse": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "公开实例可搜索",
+    "anonymous_text": "话题正文可读",
+    "anonymous_comments": "公开实例回复可读",
+    "authentication_notes": "私有实例/分类依论坛权限",
+    "scope_notes": "仅meta.discourse.org；不能推广到所有Discourse论坛。",
+    "summary": "本次公开实例免登录；其他实例按权限（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.topics",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "instance_search",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      },
+      {
+        "action": "read.topic",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "instance_visible",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      },
+      {
+        "action": "list.posts",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "instance_visible",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "discord": {
+    "checked_on": "待凭据；未执行",
+    "anonymous_search": "无匿名接入",
+    "anonymous_text": "未实网验收",
+    "anonymous_comments": "未实网验收",
+    "authentication_notes": "现有路线需授权Bot及社区/频道权限",
+    "scope_notes": "不能全网搜索；网页登录不自动等于Bot权限已配置。",
+    "summary": "搜索：无匿名接入（待凭据；未执行样本）"
+  },
+  "bluesky": {
+    "checked_on": "2026-11-13；搜索11-10",
+    "anonymous_search": "网页站内搜索此前明确需登录",
+    "anonymous_text": "公开帖API可读",
+    "anonymous_comments": "公开直接回复API可读",
+    "authentication_notes": "站内网页搜索需登录；公开帖API样本无需",
+    "scope_notes": "浏览器已登录搜索和匿名公开API分开，后者仅直接回复快照。",
+    "summary": "公开帖和直接回复免登录；站内搜索曾需登录（11-16）",
+    "latest_checks": [
+      {
+        "action": "read.post",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_post",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      },
+      {
+        "action": "list.replies",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "public_direct_reply_snapshot",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "mastodon": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "全文搜索需令牌及实例支持",
+    "anonymous_text": "公开帖可读",
+    "anonymous_comments": "公开线程上下文可读",
+    "authentication_notes": "现有全文搜索路线需用户令牌",
+    "scope_notes": "本轮mastodon.social公开帖子/上下文成功；没有把索引或单实例当全联邦搜索。",
+    "summary": "公开帖和线程免登录；全文搜索另需令牌（11-16）",
+    "latest_checks": [
+      {
+        "action": "read.status",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "instance_visible_status",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      },
+      {
+        "action": "list.replies",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "instance_visible_thread_context",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      }
+    ]
+  },
+  "medium": {
+    "checked_on": "2026-11-09",
+    "anonymous_search": "公开站内搜索曾成功",
+    "anonymous_text": "公开文章可读",
+    "anonymous_comments": "公开Responses曾可读",
+    "authentication_notes": "付费/限权文章按实际权限；样本无需",
+    "scope_notes": "沿用明确未登录Chrome证据，本轮未重跑。",
+    "summary": "搜索：公开站内搜索曾成功（2026-11-09样本）"
+  },
+  "substack": {
+    "checked_on": "2026-11-10",
+    "anonymous_search": "指定刊物内可搜索",
+    "anonymous_text": "免费文章可读",
+    "anonymous_comments": "该刊物公开评论可读",
+    "authentication_notes": "付费文章、受限讨论需订阅权限",
+    "scope_notes": "仅simonw.substack.com样本，不是全站搜索。",
+    "summary": "搜索：指定刊物内可搜索（2026-11-10样本）"
+  },
+  "mediawiki": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "条目正文可读",
+    "anonymous_comments": "未封装统一讨论动作",
+    "authentication_notes": "这些公开动作无需登录",
+    "scope_notes": "条目讨论页与百科正文是不同对象。",
+    "summary": "公开条目搜索、正文免登录（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.pages",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "instance_search",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      },
+      {
+        "action": "read.page",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "instance_visible",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "sec_edgar": {
+    "checked_on": "按用户决定跳过",
+    "anonymous_search": "公司申报入口待实网验收",
+    "anonymous_text": "待验，现仅实现近期申报元数据",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "现有路线需联系信息User-Agent，非账户登录",
+    "scope_notes": "本轮未配置联系邮箱或执行SEC请求。",
+    "summary": "搜索：公司申报入口待实网验收（按用户决定跳过样本）"
+  },
+  "fred": {
+    "checked_on": "按用户决定跳过",
+    "anonymous_search": "API未实网验收",
+    "anonymous_text": "系列/观测API未实网验收",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "API需FRED_API_KEY",
+    "scope_notes": "不再重试此前失败的账号登录。",
+    "summary": "搜索：API未实网验收（按用户决定跳过样本）"
+  },
+  "world_bank": {
+    "checked_on": "2026-11-13；指标旧成功11-10",
+    "anonymous_search": "地区代码目录可用；非帖子关键词搜索",
+    "anonymous_text": "目录可读；指标序列本轮两次超时",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "这些公开接口无需登录",
+    "scope_notes": "保留本轮失败与旧成功，不用身份认证解释网络超时。",
+    "summary": "本轮目录网络错误，保留历史公开成功记录（11-16）",
+    "latest_checks": [
+      {
+        "action": "list.countries",
+        "checked_on": "2026-11-16",
+        "status": "network_error",
+        "access_phase": "anonymous",
+        "scope": null,
+        "item_count": 0,
+        "nonempty_text_items": 0
+      }
+    ]
+  },
+  "congress_gov": {
+    "checked_on": "2026-11-09，本轮未重跑",
+    "anonymous_search": "议案列表历史可用，非关键词搜索",
+    "anonymous_text": "元数据历史可读，非法案全文",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "API需Key；以前仅用演示Key验证",
+    "scope_notes": "不新增配置或把演示额度视为用户已配置。",
+    "summary": "搜索：议案列表历史可用，非关键词搜索（2026-11-09，本轮未重跑样本）"
+  },
+  "federal_register": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "官方文件正文可读，长文截断",
+    "anonymous_comments": "不适用，未接公众意见",
+    "authentication_notes": "公开样本无需登录",
+    "scope_notes": "公众意见属另一平台/动作。",
+    "summary": "文件检索、正文免登录；未接公众意见（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.documents",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "official_document_metadata_and_abstract",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      },
+      {
+        "action": "read.document",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "official_document_text",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "crossref": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "元数据及可获得摘要；非论文全文",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "本轮未使用Key",
+    "scope_notes": "本轮所读摘要808字符，不证明每条都有摘要。",
+    "summary": "检索和可得摘要免认证，非论文全文（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.works",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "bibliographic_metadata",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.work",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "bibliographic_metadata",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "openalex": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "本轮无Key搜索成功",
+    "anonymous_text": "元数据可读，样本未返回摘要；非全文",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "按实际权限/配额判断，本轮未使用Key",
+    "scope_notes": "不能把元数据读取成功说成论文全文成功。",
+    "summary": "检索和元数据免认证，非论文全文（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.works",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "bibliographic_metadata",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.work",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "bibliographic_metadata",
+        "item_count": 1,
+        "nonempty_text_items": 0
+      }
+    ]
+  },
+  "arxiv": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "元数据和摘要可读；PDF全文未验",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "公开样本无需登录",
+    "scope_notes": "预印本，不自动等同同行评审论文。",
+    "summary": "检索和摘要免认证；未读取PDF全文（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.works",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "preprint_metadata_and_abstract",
+        "item_count": 2,
+        "nonempty_text_items": 2
+      },
+      {
+        "action": "read.work",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "preprint_metadata_and_abstract",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  },
+  "pubmed": {
+    "checked_on": "2026-11-13",
+    "anonymous_search": "可",
+    "anonymous_text": "文献记录及可用摘要；非每篇全文",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "本轮未使用Key",
+    "scope_notes": "全文需转到具体开放或订阅来源另判。",
+    "summary": "检索和可得摘要免认证，非每篇全文（11-16）",
+    "latest_checks": [
+      {
+        "action": "search.works",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "bibliographic_metadata",
+        "item_count": 2,
+        "nonempty_text_items": 0
+      },
+      {
+        "action": "read.work",
+        "checked_on": "2026-11-16",
+        "status": "ok",
+        "access_phase": "anonymous",
+        "scope": "abstract",
+        "item_count": 1,
+        "nonempty_text_items": 1
+      }
+    ]
+  }
+}

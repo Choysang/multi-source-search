@@ -1,0 +1,73 @@
+{
+  "id": "zhihu",
+  "name": "知乎",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "技术",
+    "问答",
+    "生活决策",
+    "社会讨论"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "现成search/question/comments闭环，可先做问答深读",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "local CLI/browser bridge",
+      "credentials": "已登录知乎Chrome会话",
+      "verified_actions": [
+        "search.answers",
+        "search.articles",
+        "search.questions",
+        "read.question_answers",
+        "list.answer_comments",
+        "list.replies"
+      ],
+      "limits": [
+        "question返回回答正文；answer命令是发布回答，不是阅读，不应暴露给检索Skill；answer-comments保留parent/depth，默认顶层20、每条回复3"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/zhihu/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/zhihu/question.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/zhihu/answer-comments.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/zhihu/answer.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "MediaCrawler",
+      "transport": "local Python/Playwright or Chrome CDP",
+      "credentials": "本地平台登录态；按平台支持二维码/手机/cookie；无平台开发者 API Key",
+      "verified_actions": [
+        "search.content",
+        "read.content",
+        "list.comments",
+        "list.replies",
+        "list.creator_content"
+      ],
+      "limits": [
+        "README支持表列明7平台；评论需启用ENABLE_GET_COMMENTS；不同平台返回字段/分页需接入时试验；README明确非商业用途条件，不能默认作为商业产品内置后端"
+      ],
+      "evidence_urls": [
+        "https://github.com/NanmiCoder/MediaCrawler",
+        "https://github.com/NanmiCoder/MediaCrawler/tree/ded4273a64373004f855c38b34fa8e457e9197e4/media_platform"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "mediacrawler",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "单篇专栏完整读取/作者全部内容需补对应动作；搜索展示摘要与正文要区分"
+  ],
+  "integration_status": "opencli_adapter_and_host_browser_handoff"
+}

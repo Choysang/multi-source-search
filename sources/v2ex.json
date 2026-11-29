@@ -1,0 +1,70 @@
+{
+  "id": "v2ex",
+  "name": "V2EX",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "开发者",
+    "硬件",
+    "产品体验",
+    "职场"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "公开讨论读取很实用；搜索发现与论坛读取分开组合",
+  "routes": [
+    {
+      "provider": "V2EX official API 2.0",
+      "transport": "official REST",
+      "credentials": "Personal Access Token Bearer",
+      "verified_actions": [
+        "read.node",
+        "list.node_topics",
+        "read.topic",
+        "list.topic_replies"
+      ],
+      "limits": [
+        "已读接口表无关键词搜索；主题/回复分页p；不要将topic列表当search"
+      ],
+      "evidence_urls": [
+        "https://www.v2ex.com/help/api"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "v2ex_official_api_2_0",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "OpenCLI public V2EX",
+      "transport": "HTTP CLI",
+      "credentials": "PUBLIC，无Key",
+      "verified_actions": [
+        "list.hot",
+        "read.topic",
+        "list.topic_replies"
+      ],
+      "limits": [
+        "使用旧版/api/topics/hot.json、topics/show.json、replies/show.json；当前无search适配器；topic命令虽然文字描述带回复，列输出为主题本身，评论另调replies"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/v2ex/hot.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/v2ex/topic.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/v2ex/replies.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "全站关键词搜索采用用户选定通用搜索引擎site:v2ex.com；独立第三方V2EX搜索服务尚未本轮验证"
+  ],
+  "integration_status": "public_topic_snapshot_api_implemented",
+  "runtime_routes": [
+    {"id": "v2ex_public_api", "module": "v2ex", "actions": ["read.topic", "list.topics", "list.comments", "list.replies"]}
+  ]
+}

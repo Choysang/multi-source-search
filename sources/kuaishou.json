@@ -1,0 +1,69 @@
+{
+  "id": "kuaishou",
+  "name": "快手",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "短视频",
+    "生活",
+    "地域信息"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "支持交接宿主浏览器，现有第三方后端仍需单独配置；搜索可用性以当前会话实测为准。",
+  "routes": [
+    {
+      "provider": "MediaCrawler",
+      "transport": "local Python/Playwright or Chrome CDP",
+      "credentials": "本地平台登录态；按平台支持二维码/手机/cookie；无平台开发者 API Key",
+      "verified_actions": [
+        "search.content",
+        "read.content",
+        "list.comments",
+        "list.replies",
+        "list.creator_content"
+      ],
+      "limits": [
+        "README支持表列明7平台；评论需启用ENABLE_GET_COMMENTS；不同平台返回字段/分页需接入时试验；README明确非商业用途条件，不能默认作为商业产品内置后端"
+      ],
+      "evidence_urls": [
+        "https://github.com/NanmiCoder/MediaCrawler",
+        "https://github.com/NanmiCoder/MediaCrawler/tree/ded4273a64373004f855c38b34fa8e457e9197e4/media_platform"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "mediacrawler",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "SocialDataX kuaishou-mcp",
+      "transport": "hosted Streamable HTTP MCP",
+      "credentials": "SOCIALDATAX_API_KEY Bearer",
+      "verified_actions": [
+        "search.videos",
+        "read.video",
+        "list.comments",
+        "list.replies",
+        "read.creator",
+        "list.creator_content"
+      ],
+      "limits": [
+        "公开repo是连接说明/metadata；业务后端闭源托管；收费积分；本轮文档核实未服务实测"
+      ],
+      "evidence_urls": [
+        "https://github.com/DevinChen2014/kuaishou-mcp"
+      ],
+      "verification": "provider_docs_reviewed",
+      "live_tested": false,
+      "id": "socialdatax_kuaishou_mcp",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "匿名推荐视频和可见评论已验证；匿名关键词搜索页面为空，原因待核实。OpenCLI当前树未见kuaishou适配器；字幕/转写单独验证。"
+  ],
+  "integration_status": "host_browser_handoff_implemented"
+}

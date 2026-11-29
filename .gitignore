@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+.env
+.env.*
+config.toml
+profile.json
+*.profile.json
+run-state.json
+*.log
+
+.DS_Store
+Thumbs.db

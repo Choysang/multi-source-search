@@ -1,0 +1,48 @@
+{
+  "id": "world_bank",
+  "name": "World Bank Indicators",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "宏观经济",
+    "发展",
+    "公共政策"
+  ],
+  "recommendation_status": "official_public_adapter",
+  "route_summary": "用国家、指标、日期结构化查询，为公共政策/宏观问题提供原始数值。",
+  "routes": [
+    {
+      "provider": "World Bank Indicators API v2",
+      "transport": "public HTTP API",
+      "credentials": "官方 Basic Call Structures 提供无 Key/认证参数的公开查询示例",
+      "verified_actions": [
+        "list.countries",
+        "query.indicator_series",
+        "filter.date_range",
+        "paginate.results"
+      ],
+      "limits": [
+        "支持 JSON、日期/国家/多指标等参数；不是新闻全文搜索",
+        "官方文档说明不能控制结果排序",
+        "国家目录包含地区等汇总项，返回的两位代码不一定是 ISO 代码；列表和指标查询均已实网验证"
+      ],
+      "evidence_urls": [
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": true,
+      "live_tested_at": "2026-11-09",
+      "live_tested_actions": ["list.countries", "query.indicator_series"],
+      "id": "world_bank_indicators_api_v2",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "指标覆盖、更新频率、目标查询可用性需探针"
+  ],
+  "integration_status": "official_api_implemented"
+}

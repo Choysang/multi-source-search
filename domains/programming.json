@@ -1,0 +1,32 @@
+{
+  "id": "programming",
+  "name": "编程与 AI",
+  "sources": [
+    "github",
+    "stack_exchange",
+    "hacker_news",
+    "hugging_face",
+    "v2ex",
+    "csdn",
+    "segmentfault",
+    "juejin",
+    "zhihu",
+    "reddit",
+    "discourse"
+  ],
+  "templates": [
+    "website",
+    "discourse_instance"
+  ],
+  "intent_hints": [
+    "接口和版本先查官方文档；错误和解决方案查 issue/问答。",
+    "优先保留版本号、错误信息和代码符号，不把所有词翻译。"
+  ],
+  "suggested_extensions": [
+    "Context7",
+    "GitLab",
+    "npm",
+    "PyPI",
+    "crates.io"
+  ]
+}

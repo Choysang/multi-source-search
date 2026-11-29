@@ -1,0 +1,76 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "region": "Global",
+  "priority": "P0",
+  "tags": [
+    "编程",
+    "开源",
+    "AI"
+  ],
+  "recommendation_status": "official_adapter",
+  "route_summary": "优先复用官方 GitHub MCP 或用户已有 gh；按需加载工具集，Discussions 单独启用。",
+  "routes": [
+    {
+      "provider": "GitHub official MCP",
+      "transport": "MCP",
+      "credentials": "OAuth 或 PAT；具体模式取决于本地/远程部署与宿主支持",
+      "verified_actions": [
+        "search.repositories",
+        "search.code",
+        "search.issues",
+        "search.pull_requests",
+        "read.files",
+        "read.issues",
+        "read.pull_requests",
+        "list.comments",
+        "read.discussions"
+      ],
+      "limits": [
+        "工具可按 toolsets/tools 裁剪；默认工具集不包括所有能力",
+        "实际动作受账户权限与所选工具集影响",
+        "未逐 endpoint 验证匿名 REST 范围"
+      ],
+      "evidence_urls": [
+        "https://github.com/github/github-mcp-server"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "github_mcp",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "GitHub CLI",
+      "transport": "local CLI / HTTP API",
+      "credentials": "已有 gh 登录/OAuth 或用户配置 token",
+      "verified_actions": [
+        "search.repositories",
+        "search.code",
+        "search.issues",
+        "search.pull_requests",
+        "call.github_api"
+      ],
+      "limits": [
+        "仅使用读取/搜索动作；具体 gh 版本是否支持新的 discussion 命令需确认",
+        "本次读取官方 gh search/api 手册，未逐评论 endpoint 实测"
+      ],
+      "evidence_urls": [
+        "https://cli.github.com/manual/gh_search",
+        "https://cli.github.com/manual/gh_api"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "gh",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "匿名代码搜索可用性未核实，不作为默认承诺",
+    "不同 MCP/gh 发布版本的完整工具清单需运行探针"
+  ],
+  "integration_status": "github_api_implemented"
+}

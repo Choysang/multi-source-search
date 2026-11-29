@@ -1,0 +1,44 @@
+{
+  "id": "substack",
+  "name": "Substack",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "独立媒体",
+    "金融",
+    "政治",
+    "科技"
+  ],
+  "recommendation_status": "rss_html_adapter",
+  "route_summary": "指定 publication 使用官方 /feed；刊物内搜索、公开文章和可见评论可交接宿主浏览器。",
+  "routes": [
+    {
+      "provider": "Substack official publication RSS",
+      "transport": "RSS / public HTTP",
+      "credentials": "公开 publication feed；内容可见性依 publication/文章设置",
+      "verified_actions": [
+        "read.publication_feed"
+      ],
+      "limits": [
+        "官方例子为 https://<publication>.substack.com/feed",
+        "存在 RSS 不代表有全站搜索、全量评论或付费全文 API"
+      ],
+      "evidence_urls": [
+        "https://support.substack.com/hc/en-us/articles/360038239391-Is-there-an-RSS-feed-for-my-publication"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": true,
+      "live_tested_at": "2026-11-09",
+      "live_tested_actions": ["read.publication_feed"],
+      "id": "substack_official_publication_rss",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "宿主浏览器已验证一个指定刊物内的关键词搜索、结果文章和评论页；搜索不等于全站搜索。评论限页面实际可见内容；嵌套回复、自定义域名搜索、其他文章权限、Notes、播客字幕等未核验。",
+    "不采用未文档内部 API 作为已支持默认路线"
+  ],
+  "integration_status": "public_html_feed_and_host_browser_publication_search_comments"
+}

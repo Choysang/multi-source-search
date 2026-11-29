@@ -1,0 +1,36 @@
+{
+  "id": "daily",
+  "name": "日常与消费",
+  "sources": [
+    "baidu_web",
+    "xiaohongshu",
+    "douyin",
+    "zhihu",
+    "bilibili",
+    "weibo",
+    "tieba",
+    "wechat_channels",
+    "youtube",
+    "reddit",
+    "douban",
+    "toutiao",
+    "wechat_mp",
+    "kuaishou"
+  ],
+  "templates": [
+    "website"
+  ],
+  "intent_hints": [
+    "保留品牌型号和地区。",
+    "长期使用、体验、投诉类问题可展开相关评论。"
+  ],
+  "suggested_extensions": [
+    "什么值得买",
+    "大众点评",
+    "美团",
+    "京东",
+    "淘宝",
+    "拼多多",
+    "携程"
+  ]
+}

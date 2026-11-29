@@ -1,0 +1,94 @@
+{
+  "id": "weibo",
+  "name": "微博",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "新闻热点",
+    "社会讨论",
+    "政策反应"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "可复用登录状态通过宿主浏览器搜索、阅读帖子及可见评论和回复；OpenCLI 与其他付费后端另行配置。",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "local CLI/browser bridge",
+      "credentials": "weibo.com登录态",
+      "verified_actions": [
+        "search.posts",
+        "read.post",
+        "list.comments"
+      ],
+      "limits": [
+        "search最多50；comments最多50顶层；返回replies数量不等于子评论正文"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/weibo/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/weibo/post.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/weibo/comments.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "MediaCrawler",
+      "transport": "local Python/Playwright or Chrome CDP",
+      "credentials": "本地平台登录态；按平台支持二维码/手机/cookie；无平台开发者 API Key",
+      "verified_actions": [
+        "search.content",
+        "read.content",
+        "list.comments",
+        "list.replies",
+        "list.creator_content"
+      ],
+      "limits": [
+        "README支持表列明7平台；评论需启用ENABLE_GET_COMMENTS；不同平台返回字段/分页需接入时试验；README明确非商业用途条件，不能默认作为商业产品内置后端"
+      ],
+      "evidence_urls": [
+        "https://github.com/NanmiCoder/MediaCrawler",
+        "https://github.com/NanmiCoder/MediaCrawler/tree/ded4273a64373004f855c38b34fa8e457e9197e4/media_platform"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "mediacrawler",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "TikHub",
+      "transport": "hosted HTTP API",
+      "credentials": "TikHub Bearer API Key",
+      "verified_actions": [
+        "search.posts",
+        "search.user_posts",
+        "read.post",
+        "list.comments"
+      ],
+      "limits": [
+        "高级搜索支持timescope/原创/媒体等；评论端点明确一级评论；二级回复不能由一级接口默认推出"
+      ],
+      "evidence_urls": [
+        "https://docs.tikhub.io/381269425e0",
+        "https://docs.tikhub.io/381269411e0",
+        "https://docs.tikhub.io/381269404e0",
+        "https://docs.tikhub.io/381269409e0"
+      ],
+      "verification": "provider_docs_reviewed",
+      "live_tested": false,
+      "id": "tikhub",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "宿主浏览器已验证登录后的搜索、帖子、可见评论与展开回复；页面提示部分评论被过滤，不保证完整历史、全部回复或父 ID。OpenCLI 本机未安装，其他后端仍需独立验证。"
+  ],
+  "integration_status": "opencli_adapter_and_host_browser_handoff"
+}

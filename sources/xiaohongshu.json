@@ -1,0 +1,94 @@
+{
+  "id": "xiaohongshu",
+  "name": "小红书",
+  "region": "CN",
+  "priority": "P0",
+  "tags": [
+    "生活消费",
+    "产品体验",
+    "旅行",
+    "内容创作"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "首选已有小红书MCP或OpenCLI会话；不愿登录者可配置付费服务",
+  "routes": [
+    {
+      "provider": "xiaohongshu-mcp",
+      "transport": "local MCP",
+      "credentials": "扫码登录并保存本地会话；feed_id+xsec_token来自搜索结果",
+      "verified_actions": [
+        "search.notes",
+        "read.note",
+        "list.comments",
+        "list.replies",
+        "list.creator_content"
+      ],
+      "limits": [
+        "搜索需登录；详情默认首10条顶层评论；load_all_comments另行启用；展开子回复默认关闭；视频字幕链接有条件出现，不等于每个视频有字幕"
+      ],
+      "evidence_urls": [
+        "https://github.com/xpzouying/xiaohongshu-mcp/blob/main/mcp_server.go",
+        "https://github.com/xpzouying/xiaohongshu-mcp/blob/main/README.md"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "xiaohongshu_mcp",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "OpenCLI",
+      "transport": "local CLI/browser bridge",
+      "credentials": "已登录 Chrome profile，无平台API Key",
+      "verified_actions": [
+        "search.notes",
+        "read.note",
+        "list.comments",
+        "list.replies"
+      ],
+      "limits": [
+        "详情/评论输入保留完整含xsec_token URL；comments顶层上限50；--with-replies需显式打开；search有类型/排序/时间筛选"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/xiaohongshu/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/xiaohongshu/note.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/xiaohongshu/comments.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "TikHub",
+      "transport": "hosted HTTP API",
+      "credentials": "TikHub Bearer API Key",
+      "verified_actions": [
+        "search.notes",
+        "list.comments",
+        "list.replies"
+      ],
+      "limits": [
+        "翻页保留search_id/search_session_id或cursor；本轮未实测服务"
+      ],
+      "evidence_urls": [
+        "https://docs.tikhub.io/420136398e0",
+        "https://docs.tikhub.io/420136394e0",
+        "https://docs.tikhub.io/420748830e0"
+      ],
+      "verification": "provider_docs_reviewed",
+      "live_tested": false,
+      "id": "tikhub",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "不同地域账号、视频形态字幕完整性未实测"
+  ],
+  "integration_status": "opencli_adapter_and_host_browser_handoff"
+}

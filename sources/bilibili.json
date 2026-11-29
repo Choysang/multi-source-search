@@ -1,0 +1,95 @@
+{
+  "id": "bilibili",
+  "name": "哔哩哔哩",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "视频教程",
+    "科技",
+    "测评",
+    "知识"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "视频源首批加入，正文语义用字幕而非仅标题",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "local CLI/browser bridge",
+      "credentials": "Chrome会话；字幕/部分评论可能要求登录",
+      "verified_actions": [
+        "search.videos",
+        "search.users",
+        "read.video_metadata",
+        "list.comments",
+        "list.replies",
+        "read.subtitle"
+      ],
+      "limits": [
+        "comments --parent读取楼中楼；每次最多50；subtitle仅返回已有外挂/智能字幕，缺字幕不会自动ASR；多P与语言可选；使用站点内部Web接口不应标成向第三方开放的官方API"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/bilibili/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/bilibili/video.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/bilibili/comments.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/bilibili/subtitle.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "MediaCrawler",
+      "transport": "local Python/Playwright or Chrome CDP",
+      "credentials": "本地平台登录态；按平台支持二维码/手机/cookie；无平台开发者 API Key",
+      "verified_actions": [
+        "search.content",
+        "read.content",
+        "list.comments",
+        "list.replies",
+        "list.creator_content"
+      ],
+      "limits": [
+        "README支持表列明7平台；评论需启用ENABLE_GET_COMMENTS；不同平台返回字段/分页需接入时试验；README明确非商业用途条件，不能默认作为商业产品内置后端"
+      ],
+      "evidence_urls": [
+        "https://github.com/NanmiCoder/MediaCrawler",
+        "https://github.com/NanmiCoder/MediaCrawler/tree/ded4273a64373004f855c38b34fa8e457e9197e4/media_platform"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "mediacrawler",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "Agent-Reach",
+      "transport": "host-configured CLI backends",
+      "credentials": "当前README：搜索/信息无需配置，字幕需要B站登录",
+      "verified_actions": [
+        "search.videos",
+        "read.video_metadata",
+        "read.subtitle"
+      ],
+      "limits": [
+        "这是当前渠道配置，不代表所有后端相同认证；按platform×action路由"
+      ],
+      "evidence_urls": [
+        "https://github.com/Panniantong/Agent-Reach/blob/main/README.md"
+      ],
+      "verification": "project_docs_reviewed",
+      "live_tested": false,
+      "id": "agent_reach",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "无字幕视频的转写应明确配置额外ASR；弹幕非本轮已核实动作"
+  ],
+  "integration_status": "opencli_adapter_and_host_browser_handoff"
+}

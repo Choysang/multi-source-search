@@ -1,0 +1,44 @@
+{
+  "id": "douban",
+  "name": "豆瓣",
+  "region": "CN",
+  "priority": "P1",
+  "tags": [
+    "图书",
+    "电影",
+    "音乐",
+    "生活"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "图书搜索、条目与短评，以及小组搜索、话题正文和可见评论、引用回复可交由宿主浏览器。",
+  "routes": [
+    {
+      "provider": "OpenCLI",
+      "transport": "local browser CLI",
+      "credentials": "Chrome登录态/COOKIE",
+      "verified_actions": [
+        "search.movie_book_music",
+        "read.subject",
+        "list.user_reviews"
+      ],
+      "limits": [
+        "search仅movie/book/music；subject仅movie/book；reviews是个人影评导出，--full可取全文，不是某条目全部评论；当前未证实小组帖搜索/评论"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/douban/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/douban/subject.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/douban/reviews.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "宿主浏览器已实测图书搜索、条目和可见短评；小组搜索、话题正文、评论、引用回复及第二页。指定话题需要登录，页面可见范围依小组权限变化；电影、音乐、广播及全部评论覆盖未验证。"
+  ],
+  "integration_status": "host_browser_handoff_for_books_and_group_discussions"
+}

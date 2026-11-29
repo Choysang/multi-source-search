@@ -1,0 +1,709 @@
+{
+  "title": "多源检索 Skill 来源目录与配置规范",
+  "version": "2.0",
+  "as_of": "2026-11-08",
+  "artifact_kind": "design_catalog",
+  "implementation_status": "not_implemented",
+  "scope": "中文与国际来源接入 用户选择 意图选源 搜索 正文 评论 回复 字幕",
+  "verification_policy": {
+    "verified_actions_meaning": "只表示所列资料或代码已描述/实现该动作，不表示用户环境可用。",
+    "live_tested": false,
+    "exhaustive_inventory": false,
+    "unknown_is_not_supported": true,
+    "no_api_key_is_not_no_login": true,
+    "unconfigured_is_not_empty": true,
+    "search_scope_must_be_preserved": true
+  },
+  "counts": {
+    "cn_sources": 20,
+    "global_sources": 19,
+    "search_access_options": 8
+  },
+  "search_providers": [
+    {
+      "id": "host_web",
+      "name": "宿主已有网页搜索与读取",
+      "region": "Both",
+      "priority": "P0",
+      "tags": [
+        "宿主能力"
+      ],
+      "recommendation_status": "host_dependent",
+      "route_summary": "运行时发现并复用宿主已有工具。",
+      "routes": [
+        {
+          "provider": "host_tools",
+          "transport": "host tool invocation",
+          "credentials": "由宿主已有连接决定",
+          "verified_actions": [],
+          "limits": [
+            "本文件不假设具体宿主具备任何固定工具；运行时读取可用工具声明。"
+          ],
+          "evidence_urls": [],
+          "verification": "runtime_discovery_required",
+          "live_tested": false,
+          "id": "host_tools",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [
+        "实际 search/fetch/filter 能力由宿主提供。"
+      ],
+      "integration_status": "design_only_not_installed"
+    },
+    {
+      "id": "brave_search",
+      "name": "Brave Search",
+      "region": "Global",
+      "priority": "P0",
+      "tags": [
+        "通用搜索",
+        "网页发现",
+        "内容提取"
+      ],
+      "recommendation_status": "official_provider",
+      "route_summary": "可选通用 provider；Web Search 发现，LLM Context 在预算内返回预提取内容。",
+      "routes": [
+        {
+          "provider": "Brave Search API",
+          "transport": "HTTP API",
+          "credentials": "X-Subscription-Token API key",
+          "verified_actions": [
+            "search.web",
+            "get.llm_context",
+            "configure.goggles"
+          ],
+          "limits": [
+            "LLM Context/搜索结果不能替代各平台权限与完整评论接口",
+            "具体站点覆盖与套餐额度未实测",
+            "官方 skills 可复用，但仅暴露所需工具"
+          ],
+          "evidence_urls": [
+            "https://api-dashboard.search.brave.com/documentation/quickstart",
+            "https://github.com/brave/brave-search-skills/blob/main/skills/web-search/SKILL.md",
+            "https://brave.com/search/api/"
+          ],
+          "verification": "official_docs_reviewed",
+          "live_tested": false,
+          "id": "brave_search_api",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [
+        "具体站内评论/字幕覆盖不能从 provider 宣传推定"
+      ],
+      "integration_status": "design_only_not_installed"
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "region": "Global",
+      "priority": "P0",
+      "tags": [
+        "通用搜索",
+        "网页发现",
+        "内容提取"
+      ],
+      "recommendation_status": "official_provider",
+      "route_summary": "hosted MCP 可无 Key 起步；按需选工具，认证用于更高额度和 Agent。",
+      "routes": [
+        {
+          "provider": "Exa hosted MCP",
+          "transport": "remote MCP",
+          "credentials": "匿名限速；可选 OAuth 或 API key；Agent 需认证",
+          "verified_actions": [
+            "search.web",
+            "fetch.web_page",
+            "search.advanced_optional"
+          ],
+          "limits": [
+            "默认工具和可选工具分开；只启用需要的 search/fetch",
+            "Dynamic Highlights 为 beta，不默认承诺效果",
+            "不能保证闭源平台正文或评论完整"
+          ],
+          "evidence_urls": [
+            "https://github.com/exa-labs/exa-mcp-server",
+            "https://github.com/exa-labs/exa-mcp-server/blob/main/README.md"
+          ],
+          "verification": "official_project_docs_reviewed",
+          "live_tested": false,
+          "id": "exa_hosted_mcp",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [
+        "实际匿名额度、选定版本与 beta 输出未实测"
+      ],
+      "integration_status": "design_only_not_installed"
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "region": "Global",
+      "priority": "P0",
+      "tags": [
+        "通用搜索",
+        "网页发现",
+        "内容提取"
+      ],
+      "recommendation_status": "official_provider_version_check",
+      "route_summary": "稳定配置可走官方 remote MCP Key/OAuth；main 的 keyless search/extract 需选定发布版本核验。",
+      "routes": [
+        {
+          "provider": "Tavily remote MCP",
+          "transport": "remote MCP",
+          "credentials": "API key 或 OAuth",
+          "verified_actions": [
+            "search.web",
+            "extract.urls",
+            "map.website",
+            "crawl.website"
+          ],
+          "limits": [
+            "map/crawl 仅在需要站点展开时调用",
+            "具体闭源网站访问与评论深度不由通用提取保证"
+          ],
+          "evidence_urls": [
+            "https://github.com/tavily-ai/tavily-mcp"
+          ],
+          "verification": "official_project_docs_reviewed",
+          "live_tested": false,
+          "id": "tavily_remote_mcp",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        },
+        {
+          "provider": "Tavily local MCP main keyless",
+          "transport": "local MCP",
+          "credentials": "main 源码在未设置 TAVILY_API_KEY 时启用 keyless",
+          "verified_actions": [
+            "search.web",
+            "extract.urls"
+          ],
+          "limits": [
+            "仅核验 main 源码的声明/分支，不代表所有已发布版本可用",
+            "README 与源码的认证说明存在差异",
+            "其他工具不能因此认定可无 Key 调用"
+          ],
+          "evidence_urls": [
+            "https://github.com/tavily-ai/tavily-mcp/blob/main/src/index.ts"
+          ],
+          "verification": "code_reviewed_main_release_unverified",
+          "live_tested": false,
+          "id": "tavily_local_mcp_main_keyless",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [
+        "keyless 能力对应的 npm 发布版本、服务额度与运行结果未实测"
+      ],
+      "integration_status": "design_only_not_installed"
+    },
+    {
+      "id": "parallel",
+      "name": "Parallel",
+      "region": "Global",
+      "priority": "P0",
+      "tags": [
+        "通用搜索",
+        "网页发现",
+        "内容提取"
+      ],
+      "recommendation_status": "official_provider",
+      "route_summary": "新 MCP 可匿名 search/fetch；本 Skill 默认只暴露这两项，深研究按需。",
+      "routes": [
+        {
+          "provider": "Parallel current MCP",
+          "transport": "remote MCP",
+          "credentials": "https://mcp.parallel.ai/mcp 匿名限速；?login OAuth 或 API key",
+          "verified_actions": [
+            "search.web",
+            "fetch.web_page",
+            "web.decisions"
+          ],
+          "limits": [
+            "认证可提供更高额度与 web_research",
+            "旧 standalone Search MCP 已标 legacy；新接入用当前 MCP",
+            "HTTP API 新集成应使用当前 /v1/search 与 /v1/extract schema，而不是简单替换旧路径"
+          ],
+          "evidence_urls": [
+            "https://docs.parallel.ai/integrations/mcp/quickstart",
+            "https://docs.parallel.ai/integrations/mcp/search-mcp"
+          ],
+          "verification": "official_docs_reviewed",
+          "live_tested": false,
+          "id": "parallel_current_mcp",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [
+        "新增 vertical、额度与实际结果未测试",
+        "不将 web_research 设为本 Skill 默认调用"
+      ],
+      "integration_status": "design_only_not_installed"
+    },
+    {
+      "id": "serper",
+      "name": "Serper",
+      "region": "Global",
+      "priority": "P1",
+      "tags": [
+        "Google结果",
+        "通用搜索",
+        "垂直发现"
+      ],
+      "recommendation_status": "third_party_provider",
+      "route_summary": "作为 Google SERP 发现补充；不是 Google 官方 API，不把结果发现等同正文/评论读取。",
+      "routes": [
+        {
+          "provider": "Serper",
+          "transport": "hosted HTTP API",
+          "credentials": "Serper 账户 API key；具体 header 本次未核验",
+          "verified_actions": [
+            "search.web",
+            "search.news",
+            "search.images",
+            "search.maps",
+            "search.places",
+            "search.videos",
+            "search.shopping",
+            "search.scholar",
+            "search.patents"
+          ],
+          "limits": [
+            "能力分类来自官网列表，没有执行请求",
+            "不引用官网速度/价格营销语作为性能排名",
+            "本次未见认证 header，不在实现契约中猜测"
+          ],
+          "evidence_urls": [
+            "https://serper.dev/"
+          ],
+          "verification": "provider_homepage_reviewed",
+          "live_tested": false,
+          "id": "serper",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [
+        "具体 endpoint/auth header/参数待账户文档核验",
+        "网页提取和评论能力未核验"
+      ],
+      "integration_status": "design_only_not_installed"
+    },
+    {
+      "id": "searxng",
+      "name": "SearXNG",
+      "region": "Global",
+      "priority": "P1",
+      "tags": [
+        "元搜索",
+        "自托管",
+        "通用发现"
+      ],
+      "recommendation_status": "open_source_meta_provider",
+      "route_summary": "用户指定或自建实例 URL，复用其已启用搜索引擎；不要求 Skill 自建完整搜索栈。",
+      "routes": [
+        {
+          "provider": "SearXNG Search API",
+          "transport": "HTTP API",
+          "credentials": "instance_url；客户端一般无需每个上游 Key，实例及引擎配置决定认证",
+          "verified_actions": [
+            "search.web",
+            "select.categories",
+            "filter.language",
+            "filter.time_range_conditional",
+            "request.json_results_conditional"
+          ],
+          "limits": [
+            "GET/POST /search；JSON/RSS/CSV 格式必须由实例启用",
+            "很多公共实例未启用 JSON，会返回 403",
+            "时间/语言/site 查询语法是否生效依上游引擎",
+            "不能保证公共实例稳定性或闭源站完整覆盖"
+          ],
+          "evidence_urls": [
+            "https://docs.searxng.org/dev/search_api.html"
+          ],
+          "verification": "official_docs_reviewed",
+          "live_tested": false,
+          "id": "searxng_search_api",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [
+        "所选实例的 JSON、具体引擎、认证、可用性需探针"
+      ],
+      "integration_status": "design_only_not_installed"
+    },
+    {
+      "id": "bocha",
+      "name": "博查",
+      "region": "CN",
+      "priority": "P0",
+      "tags": [
+        "通用搜索",
+        "中文"
+      ],
+      "recommendation_status": "official_adapter",
+      "route_summary": "官方 Web Search API 或 MCP，用户提供 Key。",
+      "routes": [
+        {
+          "provider": "Bocha official API/MCP",
+          "transport": "HTTP API or MCP",
+          "credentials": "BOCHA_API_KEY",
+          "verified_actions": [
+            "search.public_web_index"
+          ],
+          "limits": [
+            "站点覆盖、评论与全文能力不能从营销介绍推定。"
+          ],
+          "evidence_urls": [
+            "https://open.bochaai.com/",
+            "https://github.com/BochaAI/bocha-search-mcp"
+          ],
+          "verification": "official_docs_reviewed",
+          "live_tested": false,
+          "id": "bocha_official_api_mcp",
+          "scope": {
+            "kind": "see_action_and_limit"
+          }
+        }
+      ],
+      "unverified_or_missing": [],
+      "integration_status": "design_only_not_installed"
+    }
+  ],
+  "generic_templates": [
+    {
+      "id": "website",
+      "config": [
+        "base_url",
+        "allowed_domains"
+      ],
+      "baseline": [
+        "discover.indexed",
+        "read.public_html",
+        "read.public_pdf"
+      ],
+      "note": "搜索使用用户选择的 provider；读取由当前 reader 决定，不自动包含站内搜索和评论。"
+    },
+    {
+      "id": "rss",
+      "config": [
+        "feed_url"
+      ],
+      "baseline": [
+        "list.feed_items"
+      ],
+      "note": "只承诺 feed 当前可见条目；全文和历史范围依来源。"
+    },
+    {
+      "id": "discourse_instance",
+      "config": [
+        "base_url",
+        "optional_auth_ref"
+      ],
+      "baseline": [
+        "instance_capability_check"
+      ],
+      "note": "复用 discourse source，逐实例检查 search/topic/posts。"
+    },
+    {
+      "id": "mediawiki_instance",
+      "config": [
+        "api_url",
+        "optional_auth_ref"
+      ],
+      "baseline": [
+        "instance_capability_check"
+      ],
+      "note": "复用 mediawiki source，按实例设置读取。"
+    }
+  ],
+  "user_config_example": {
+    "profile": "programming",
+    "regions": [
+      "CN",
+      "Global"
+    ],
+    "enabled_sources": [
+      "github",
+      "stack_exchange",
+      "v2ex",
+      "zhihu"
+    ],
+    "web_provider": "host_web",
+    "source_overrides": {
+      "github": {
+        "routes": [
+          "github_mcp",
+          "gh"
+        ]
+      },
+      "zhihu": {
+        "routes": [
+          "opencli"
+        ],
+        "profile": "research"
+      }
+    },
+    "limits": {
+      "max_sources_per_wave": 3,
+      "max_waves": 2,
+      "max_backend_calls": 12,
+      "results_per_source": 5,
+      "read_items": 5,
+      "comments_per_item": 20
+    },
+    "notes": [
+      "只是一份用户配置示例，不代表已替用户启用任何来源。",
+      "数值是可调整的设计起点，不是实测最优值。"
+    ]
+  },
+  "routing_rules": [
+    "URL 直接解析来源并读取，不默认先全网搜索。",
+    "本次明确来源/参数优先，用户硬禁用不可被自动启用。",
+    "领域包提出候选，不改变配置和动作能力。",
+    "先筛已启用、配置可用、动作匹配者，再由宿主选择少量互补源。",
+    "首轮只取紧凑命中列表，选定条目才读正文；评论/字幕按任务需要展开。",
+    "缺口明确且有剩余预算时追加一轮；备用后端和分页计入可观察调用。",
+    "Web 索引回退标明 provider/scope；不将其当成站内全量搜索。"
+  ],
+  "result_contract": {
+    "required": [
+      "source",
+      "route",
+      "action",
+      "status",
+      "scope",
+      "items",
+      "retrieved_count"
+    ],
+    "optional": [
+      "has_more",
+      "next_cursor",
+      "fetched_at",
+      "error",
+      "setup_hint",
+      "usage"
+    ],
+    "item_optional": [
+      "platform_id",
+      "url",
+      "title",
+      "text",
+      "snippet",
+      "published_at",
+      "parent_id",
+      "content_kind",
+      "metrics"
+    ],
+    "statuses": [
+      "ok",
+      "empty",
+      "partial",
+      "unconfigured",
+      "login_required",
+      "unsupported",
+      "timeout",
+      "error"
+    ],
+    "semantics": {
+      "ok": "本次请求成功；正常分页可以 has_more=true。",
+      "empty": "成功请求但没有匹配结果。",
+      "partial": "本次请求的部分来源或动作失败。",
+      "metrics": "上游缺失指标保持 null，不能以 0 代替。",
+      "usage": "只记录宿主或后端提供的实际用量；不推算未观测的内部 HTTP 请求数或模型 Token。"
+    }
+  },
+  "implementation_batches": [
+    {
+      "priority": "P0",
+      "work": [
+        "目录和配置",
+        "可观察调用预算",
+        "URL 直读与意图选源",
+        "短结果与按需展开"
+      ],
+      "source_ids": [
+        "xiaohongshu",
+        "douyin",
+        "wechat_mp",
+        "github",
+        "reddit",
+        "youtube"
+      ]
+    },
+    {
+      "priority": "P1",
+      "work": [
+        "中文主流平台",
+        "编程社区",
+        "金融和公共事务配置包"
+      ],
+      "source_ids": [
+        "weibo",
+        "zhihu",
+        "bilibili",
+        "kuaishou",
+        "toutiao",
+        "wechat_channels",
+        "tieba",
+        "csdn",
+        "juejin",
+        "v2ex",
+        "douban",
+        "xueqiu",
+        "eastmoney",
+        "36kr",
+        "x",
+        "hacker_news",
+        "stack_exchange",
+        "hugging_face",
+        "discourse",
+        "discord",
+        "bluesky",
+        "mastodon",
+        "medium",
+        "substack",
+        "mediawiki",
+        "sec_edgar",
+        "fred",
+        "world_bank",
+        "congress_gov",
+        "federal_register"
+      ]
+    },
+    {
+      "priority": "P2",
+      "work": [
+        "原生检索缺口",
+        "深层评论缺口",
+        "其他日常与专业领域"
+      ],
+      "source_ids": [
+        "cnblogs",
+        "segmentfault",
+        "oschina"
+      ]
+    }
+  ],
+  "extension_candidates": [
+    {
+      "group": "中文深读缺口",
+      "items": [
+        "豆瓣小组",
+        "雪球帖子全文和评论",
+        "东方财富股吧"
+      ],
+      "status": "per_action_route_needed"
+    },
+    {
+      "group": "职业与社区",
+      "items": [
+        "牛客",
+        "脉脉",
+        "BOSS直聘",
+        "虎扑"
+      ],
+      "status": "not_verified_in_this_catalog"
+    },
+    {
+      "group": "音频与内容",
+      "items": [
+        "小宇宙",
+        "喜马拉雅",
+        "少数派",
+        "百家号"
+      ],
+      "status": "not_verified_in_this_catalog"
+    },
+    {
+      "group": "国际社交",
+      "items": [
+        "TikTok",
+        "Instagram",
+        "Facebook",
+        "LinkedIn",
+        "Telegram"
+      ],
+      "status": "platform_specific_routes_require_review"
+    }
+  ],
+  "reference_projects": [
+    {
+      "name": "last30days",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "borrow": "宿主计划 来源约束 紧凑输出 按需补读"
+    },
+    {
+      "name": "last30days-cn Jesseovo",
+      "url": "https://github.com/Jesseovo/last30days-skill-cn",
+      "borrow": "中文来源注册 来源状态 时间与关键词处理"
+    },
+    {
+      "name": "Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "borrow": "来源乘动作的有序后端 配置检查 URL 直读"
+    },
+    {
+      "name": "OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "borrow": "用户浏览器会话 站点动作 动态 help JSON"
+    },
+    {
+      "name": "MediaCrawler",
+      "url": "https://github.com/NanmiCoder/MediaCrawler",
+      "borrow": "可选采集后端 搜索/详情/作者/评论分别调用"
+    },
+    {
+      "name": "MCP Omnisearch",
+      "url": "https://github.com/spences10/mcp-omnisearch",
+      "borrow": "按需发现提供方函数与参数，减少预加载上下文"
+    },
+    {
+      "name": "RSSHub",
+      "url": "https://github.com/DIYgod/RSSHub",
+      "borrow": "声明式路由 参数和配置需求"
+    },
+    {
+      "name": "SearXNG",
+      "url": "https://github.com/searxng/searxng",
+      "borrow": "现成通用元搜索，不重写其引擎适配"
+    },
+    {
+      "name": "TikHub official plugin",
+      "url": "https://github.com/TikHub/tikhub-plugin",
+      "borrow": "MCP REST SDK 和 endpoint discovery"
+    },
+    {
+      "name": "tikhub-search",
+      "url": "https://github.com/ungatu/tikhub-search",
+      "borrow": "小型搜索首屏与按需详情示例；未以小项目名气证明成熟度"
+    }
+  ],
+  "pinned_repositories": {
+    "OpenCLI": "9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8",
+    "MediaCrawler": "ded4273a64373004f855c38b34fa8e457e9197e4",
+    "xiaohongshu-mcp": "3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9",
+    "Agent-Reach": "c70ae6da5d39bc90e09ad2ae0575ccc89f31e284",
+    "redfox-mcp": "30345c422b26c228da8d1a6f3674e1552de3da81",
+    "csdn-cli": "4e4df2df48599debd9be2a6e96c1726af79c62f4",
+    "juejin-mcp": "8dade6de3dbd45eaa44af1b295c0e6c59691542b",
+    "agent-webtool": "39758b56a133684cf86d2fa29ed018c989a64e75"
+  }
+}

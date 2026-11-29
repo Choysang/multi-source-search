@@ -1,0 +1,48 @@
+{
+  "id": "congress_gov",
+  "name": "Congress.gov",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "美国公共政策",
+    "立法",
+    "原始材料"
+  ],
+  "recommendation_status": "official_keyed_adapter",
+  "route_summary": "接官方 Congress API；按法案、国会、议员等实体过滤，保留原始文本链接。",
+  "routes": [
+    {
+      "provider": "Congress.gov API",
+      "transport": "HTTP API",
+      "credentials": "api.data.gov API key",
+      "verified_actions": [
+        "list.bills",
+        "read.bill_metadata",
+        "read.member_metadata"
+      ],
+      "limits": [
+        "本次官方仓库与 Bill/Member 文档核验；不将列表/过滤接口写成自然语言全文搜索",
+        "不代表公众评论区"
+      ],
+      "evidence_urls": [
+        "https://github.com/LibraryOfCongress/api.congress.gov",
+        "https://github.com/LibraryOfCongress/api.congress.gov/blob/main/Documentation/BillEndpoint.md",
+        "https://github.com/LibraryOfCongress/api.congress.gov/blob/main/Documentation/MemberEndpoint.md"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "congress_gov_api",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "原始全文下载、actions/committee 每个 endpoint 与覆盖年代需补核验",
+    "通用关键词全文搜索是否支持待核验"
+  ],
+  "integration_status": "official_bill_member_metadata_api_implemented",
+  "runtime_routes": [
+    {"id": "congress_api", "module": "congress", "actions": ["list.bills", "read.bill", "read.member"]}
+  ]
+}

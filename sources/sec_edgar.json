@@ -1,0 +1,47 @@
+{
+  "id": "sec_edgar",
+  "name": "SEC EDGAR",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "金融",
+    "上市公司",
+    "原始披露"
+  ],
+  "recommendation_status": "official_public_adapter",
+  "route_summary": "通过公司/CIK 定位 filings，用 submissions/XBRL API 和原始文档提供事实来源。",
+  "routes": [
+    {
+      "provider": "SEC data.sec.gov",
+      "transport": "public HTTP JSON API",
+      "credentials": "官方明确无需认证或 API key；HTTP 客户端标识/限流按开发者指南",
+      "verified_actions": [
+        "read.filer_submissions",
+        "read.xbrl_company_concepts",
+        "read.xbrl_company_facts",
+        "read.xbrl_frames"
+      ],
+      "limits": [
+        "结构化筛选不是通用全文搜索",
+        "不要混淆公开读取 API 与 EDGAR filing submission 写入 API",
+        "长历史可能要读取附属历史 JSON"
+      ],
+      "evidence_urls": [
+        "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+      ],
+      "verification": "official_docs_reviewed",
+      "live_tested": false,
+      "id": "sec_data_sec_gov",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "EDGAR 全文搜索 endpoint 与 filings HTML 阅读适配未逐一核验"
+  ],
+  "integration_status": "recent_filer_submissions_api_implemented",
+  "runtime_routes": [
+    {"id": "sec_edgar_api", "module": "sec_edgar", "actions": ["read.filer_submissions"]}
+  ]
+}

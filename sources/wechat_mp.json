@@ -1,0 +1,103 @@
+{
+  "id": "wechat_mp",
+  "name": "微信公众号文章",
+  "region": "CN",
+  "priority": "P0",
+  "tags": [
+    "深度文章",
+    "商业",
+    "技术",
+    "政策解读"
+  ],
+  "recommendation_status": "reusable_adapter",
+  "route_summary": "搜狗发现+文章读取得到无Key基线，TikHub/RedFox为用户自选付费增强",
+  "routes": [
+    {
+      "provider": "OpenCLI weixin",
+      "transport": "local browser CLI",
+      "credentials": "搜索PUBLIC无需平台开发者Key；文章下载借Chrome上下文，遇平台验证则需可用会话",
+      "verified_actions": [
+        "search.public_article_index",
+        "read.public_article"
+      ],
+      "limits": [
+        "weixin search明确调用搜狗微信weixin.sogou.com而不是微信原生搜一搜；每页10；download读取mp.weixin.qq.com文章并导出Markdown；无评论动作"
+      ],
+      "evidence_urls": [
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/weixin/search.js",
+        "https://github.com/jackwener/OpenCLI/blob/9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8/clis/weixin/download.js"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "opencli",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    },
+    {
+      "provider": "TikHub",
+      "transport": "hosted HTTP API",
+      "credentials": "TikHub Bearer API Key",
+      "verified_actions": [
+        "search.articles",
+        "read.article",
+        "list.article_comments",
+        "list.article_replies",
+        "list.account_articles"
+      ],
+      "limits": [
+        "搜索按公众号文章对象筛选；视频号在独立来源中登记。",
+        "评论、回复、账号文章各用独立端点；本轮未执行付费调用。"
+      ],
+      "evidence_urls": [
+        "https://github.com/TikHub/TikHub-API-Python-SDK/blob/main/docs/reference.md",
+        "https://docs.tikhub.io/511928397e0",
+        "https://docs.tikhub.io/511928398e0"
+      ],
+      "verification": "provider_docs_reviewed_including_parent",
+      "live_tested": false,
+      "scope": {
+        "kind": "provider_mediated_search",
+        "limitations": [
+          "按 business_type 选择公众号文章；接口文档描述搜一搜系列，但没有独立验证完整覆盖。"
+        ]
+      },
+      "endpoint_examples": {
+        "search.articles": "POST /api/v1/wechat_search/v2/fetch_search",
+        "read.article": "POST /api/v1/wechat_mp/v2/fetch_article_detail_h5",
+        "list.article_comments": "POST /api/v1/wechat_mp/v2/fetch_article_comments",
+        "list.article_replies": "POST /api/v1/wechat_mp/v2/fetch_comment_replies",
+        "list.account_articles": "POST /api/v1/wechat_mp/v2/fetch_account_articles"
+      },
+      "id": "tikhub"
+    },
+    {
+      "provider": "RedFox wechat MCP",
+      "transport": "local MCP / HTTP MCP over hosted API",
+      "credentials": "REDFOX_API_KEY",
+      "verified_actions": [
+        "search.article_database",
+        "search.accounts",
+        "read.article",
+        "list.account_articles"
+      ],
+      "limits": [
+        "区分优质库/story/api/gzhData/searchArticle与广域库/story/api/gzh/data/searchArticle；库覆盖并非全微信；get_article_detail按URL读取；server.py未见评论工具"
+      ],
+      "evidence_urls": [
+        "https://github.com/redfox-data/redfox-mcp/blob/30345c422b26c228da8d1a6f3674e1552de3da81/packages/redfox-wechat-mcp/src/redfox_wechat_mcp/server.py",
+        "https://github.com/redfox-data/redfox-mcp"
+      ],
+      "verification": "code_and_docs_reviewed",
+      "live_tested": false,
+      "id": "redfox",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "微信原生搜一搜全范围没有通过本轮证据证实；微信个人/群聊私有数据与公众号公开文章应分源且不纳入默认检索"
+  ],
+  "integration_status": "opencli_html_and_host_browser_handoff"
+}

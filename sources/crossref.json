@@ -1,0 +1,11 @@
+{
+  "id": "crossref", "name": "Crossref", "region": "Global", "priority": "P2",
+  "tags": ["学术", "DOI", "文献元数据"],
+  "route_summary": "官方 REST 发现文献及按 DOI 读取元数据；全文可用性独立判断。",
+  "routes": [{"id": "crossref_api", "provider": "Crossref REST API", "transport": "public HTTPS",
+    "credentials": "公开请求可匿名，遵守服务限额", "verified_actions": ["search.works", "read.work"],
+    "limits": ["摘要和全文并非每条记录都有", "搜索范围是 Crossref 登记的作品"],
+    "evidence_urls": ["https://www.crossref.org/documentation/retrieve-metadata/rest-api/"],
+    "verification": "official_docs_and_public_api", "live_tested": true, "live_tested_at": "2026-11-09", "live_tested_actions": ["search.works", "read.work"]}],
+  "runtime_routes": [{"id": "crossref_api", "module": "academic", "actions": ["search.works", "read.work"]}]
+}

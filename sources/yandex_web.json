@@ -1,0 +1,11 @@
+{
+  "id": "yandex_web",
+  "name": "Yandex Search",
+  "region": "Global",
+  "priority": "P2",
+  "tags": ["网页索引", "待验证"],
+  "route_summary": "国际模式下显式选择的网页索引候选；搜索结果受来源、设置和平台规则影响。",
+  "integration_status": "host_browser_handoff_candidate",
+  "routes": [],
+  "unverified_or_missing": ["浏览器搜索曾触发人机验证，结果尚未验收", "不能推断不限制或全覆盖"]
+}

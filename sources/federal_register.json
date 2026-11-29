@@ -1,0 +1,43 @@
+{
+  "id": "federal_register",
+  "name": "Federal Register",
+  "region": "Global",
+  "priority": "P1",
+  "tags": [
+    "美国公共政策",
+    "监管",
+    "原始材料"
+  ],
+  "recommendation_status": "official_api_candidate",
+  "route_summary": "连接官方文档发现与原文/PDF，具体 API 参数和认证待补核验。",
+  "routes": [
+    {
+      "provider": "FederalRegister.gov",
+      "transport": "official web / candidate HTTP API",
+      "credentials": "本次 API 参数区未完整渲染，认证细节未核实",
+      "verified_actions": [],
+      "limits": [
+        "页面提供文档搜索与原文/PDF入口，但不据此认定具体 API endpoint 已验证",
+        "公众意见应另接 Regulations.gov，不是此来源的评论能力",
+        "官方 PDF 链接指向 govinfo；FederalRegister.gov 文档说明自身 XML 展示的法律状态"
+      ],
+      "evidence_urls": [
+        "https://www.federalregister.gov/developers/documentation/api/v1"
+      ],
+      "verification": "official_entrypoint_reviewed",
+      "live_tested": false,
+      "id": "federalregister_gov",
+      "scope": {
+        "kind": "see_action_and_limit"
+      }
+    }
+  ],
+  "unverified_or_missing": [
+    "官方文档搜索、正文和分页已实测；公众意见另接 Regulations.gov",
+    "RSS 具体入口未核验"
+  ],
+  "integration_status": "official_document_api_implemented",
+  "runtime_routes": [
+    {"id": "federal_register_api", "module": "federal_register", "actions": ["search.documents", "read.document"]}
+  ]
+}
