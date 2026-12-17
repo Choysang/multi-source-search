@@ -69,6 +69,7 @@ class ProfileCliTests(unittest.TestCase):
         self.setup_profile()
         for command in (
             ("search", "test", "--sources", "youtube", "--once", "--route", "host_browser"),
+            ("search", "test", "--sources", "duckduckgo_web", "--once", "--ddg-region", "cn-zh"),
             ("search", "test", "--sources", "web", "--once"),
             ("read", "https://github.com/a/b", "--source", "website", "--once"),
             ("expand", "https://github.com/a/b", "--source", "rss", "--relation", "feed", "--once"),
@@ -192,14 +193,17 @@ class ProfileCliTests(unittest.TestCase):
     def test_china_user_classified_site_works_but_known_global_platform_is_still_blocked(self):
         config = copy.deepcopy(DEFAULT_CONFIG)
         config["network_profile"] = "china"
-        config["sources"]["website"] = {"china_domains": ["example.cn", "github.com", "yandex.com"]}
+        config["sources"]["website"] = {"china_domains": ["example.cn", "github.com", "yandex.com", "duckduckgo.com"]}
         fake = unittest.mock.Mock()
         fake.request.return_value = (b"<p>text</p>", {"content-type": "text/html"})
         with patch("mss.adapters.generic._private_host", return_value=False):
             good = retrieve.invoke(fake, config, "website", "read.page", "https://news.example.cn/a", 1)
             self.assertEqual(good["status"], "ok")
             fake.reset_mock()
-            for target in ("https://github.com/a/b", "https://yandex.com/search"):
+            self.assertEqual(retrieve.detect_source("https://duckduckgo.com/privacy"), "website")
+            self.assertEqual(retrieve.detect_source("https://duckduckgo.com/?q=test"), "duckduckgo_web")
+            for target in ("https://github.com/a/b", "https://yandex.com/search", "https://duckduckgo.com/?q=test",
+                           "https://duckduckgo.com./?q=test", "https://duckduckgo.com/privacy"):
                 out = retrieve.invoke(fake, config, "website", "read.page", target, 1)
                 self.assertEqual(out["status"], "network_restricted")
             fake.request.assert_not_called()

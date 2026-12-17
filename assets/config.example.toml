@@ -4,7 +4,9 @@ regions = ["CN", "Global"]
 # The v3 profile supplies the effective allowlist; legacy enabled_sources is not consent.
 # Optional credentials below are deferred until public access explicitly requires them.
 hard_disabled_sources = []
-web_provider = "host_web"
+# International auto mode uses DuckDuckGo for unscoped searches.
+# Set "host_web" to keep the host's own web search and the previous platform routing.
+web_provider = "duckduckgo_web"
 
 [limits]
 max_sources_per_wave = 3

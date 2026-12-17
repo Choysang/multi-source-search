@@ -27,7 +27,7 @@ DEFAULT_CONFIG = {
     "regions": ["CN", "Global"],
     "enabled_sources": ["github", "hacker_news", "stack_exchange"],
     "hard_disabled_sources": [],
-    "web_provider": "host_web",
+    "web_provider": "duckduckgo_web",
     "limits": {"max_sources_per_wave": 3, "max_waves": 2, "max_backend_calls": 12,
                "results_per_source": 5, "read_items": 5, "comments_per_item": 20},
     "sources": {},
@@ -104,7 +104,23 @@ def _validate_config(config: dict) -> None:
             raise RetrievalError("invalid_config", f"limits.{name} must not exceed 100")
 
 
+def web_provider(config: dict) -> str | None:
+    """Resolve the web index separately from the user's saved platform choices."""
+    if config.get("network_profile") != "international" or config.get("source_selection_complete") is False:
+        return None
+    provider = config.get("web_provider")
+    if provider not in ("duckduckgo_web", "host_web"):
+        return None
+    if provider == "duckduckgo_web":
+        regions = {region.lower() for region in config.get("regions", ["CN", "Global"])}
+        if "global" not in regions or provider in config.get("hard_disabled_sources", []):
+            return "host_web"
+    return provider
+
+
 def enabled(config: dict, source: str, once: bool = False) -> bool:
+    if source == "duckduckgo_web":
+        return once or web_provider(config) == source
     hard_disabled = source in config.get("hard_disabled_sources", [])
     return bool(once or (not hard_disabled and source in config.get("enabled_sources", [])))
 

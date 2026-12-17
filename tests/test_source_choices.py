@@ -128,6 +128,113 @@ class SourceChoiceTests(unittest.TestCase):
         _, out = self.cli("search", "python", "--sources", "juejin", "--brief", "--limit", "7")
         self.assertEqual(out["results"][0]["host_request"]["limit"], 7)
 
+    def test_duckduckgo_is_the_default_index_outside_platform_choices(self):
+        self.cli("setup", "--network", "international", "--sources", "none")
+        before = self.profile.read_bytes()
+        _, profile = self.cli("profile")
+        self.assertEqual(profile["default_web_provider"], "duckduckgo_web")
+        self.assertEqual(profile["selected_sources"], [])
+        _, catalog = self.cli("catalog")
+        self.assertNotIn("duckduckgo_web", {s["id"] for s in catalog["sources"]})
+        _, lookup = self.cli("catalog", "--source", "duckduckgo_web")
+        source = lookup["sources"][0]
+        self.assertTrue(source["enabled"])
+        self.assertTrue(source["automatic_candidate"])
+        self.assertFalse(source["network_evidence"]["china_allowed"])
+        self.assertEqual(set(source["host_routes"]["host_browser"]),
+                         {"search.web_index", "search.news", "search.images"})
+        code, out = self.cli("search", "python", "--brief")
+        self.assertEqual(code, 3)
+        self.assertEqual([r["source"] for r in out["results"]], ["duckduckgo_web"])
+        request = out["results"][0]["host_request"]
+        self.assertEqual(request["search_url"], "https://duckduckgo.com/?q=python")
+        self.assertEqual(request["action"], "search.web_index")
+        _, named = self.cli("search", "python", "--sources", "duckduckgo_web")
+        self.assertEqual(named["results"][0]["status"], "requires_host")
+        self.assertEqual(self.profile.read_bytes(), before)
+
+    def test_default_index_does_not_replace_platform_or_category_requests(self):
+        self.cli("setup", "--network", "international", "--scenarios", "programming", "--sources", "juejin")
+        for args, expected in (([], "duckduckgo_web"), (["--sources", "juejin"], "juejin"),
+                               (["--scenario", "programming"], "juejin"), (["--domain", "programming"], "juejin")):
+            with self.subTest(args=args):
+                _, out = self.cli("search", "python", *args)
+                self.assertEqual([r["source"] for r in out["results"]], [expected])
+                self.assertEqual(out["metrics"]["backend_calls"], 0)
+
+    def test_default_duckduckgo_obeys_network_routing_and_config(self):
+        self.cli("setup", "--network", "international", "--sources", "none", "--routing", "manual")
+        _, manual = self.cli("search", "python")
+        self.assertEqual(manual["status"], "source_selection_required")
+        _, named = self.cli("search", "python", "--sources", "duckduckgo_web")
+        self.assertEqual(named["results"][0]["status"], "requires_host")
+        self.cli("setup", "--network", "international", "--sources", "none", "--replace")
+        for config in ('web_provider = "host_web"', 'hard_disabled_sources = ["duckduckgo_web"]', 'regions = ["CN"]'):
+            with self.subTest(config=config):
+                self.config.write_text(config, encoding="utf-8")
+                _, profile = self.cli("profile")
+                self.assertNotEqual(profile["default_web_provider"], "duckduckgo_web")
+                _, out = self.cli("search", "python")
+                self.assertEqual(out["results"], [])
+                _, explicit = self.cli("search", "python", "--sources", "duckduckgo_web", "--once")
+                self.assertEqual(explicit["results"][0]["status"], "requires_host")
+
+    def test_default_index_limits_platform_discovery_to_its_domain(self):
+        self.cli("setup", "--network", "international", "--scenarios", "programming", "--sources", "v2ex")
+        _, out = self.cli("search", "中文 C++", "--sources", "v2ex")
+        row = out["results"][0]
+        self.assertEqual((row["source"], row["route"], row["scope"]), ("v2ex", "host_web_index", "indexed"))
+        request = row["host_request"]
+        self.assertEqual(request["provider"], "duckduckgo_web")
+        self.assertEqual(request["domain"], "v2ex.com")
+        self.assertEqual(parse_qs(urlsplit(request["search_url"]).query)["q"], ["site:v2ex.com 中文 C++"])
+        _, skipped = self.cli("search", "示例", "--sources", "v2ex", "--skip-route", "host_browser")
+        self.assertNotIn("search_url", skipped["results"][0]["host_request"])
+        self.config.write_text('web_provider = "host_web"', encoding="utf-8")
+        _, previous = self.cli("search", "示例", "--sources", "v2ex")
+        host = previous["results"][0]["host_request"]
+        self.assertEqual(host["transport"], "host_web_index")
+        self.assertNotIn("search_url", host)
+
+    def test_duckduckgo_handoff_preserves_query_region_and_requested_tab(self):
+        self.cli("setup", "--network", "international", "--sources", "none")
+        query = "中文 C++ &kl=us-en #图 site:python.org"
+        for kind in ("web_index", "news", "images"):
+            with self.subTest(kind=kind):
+                code, out = self.cli("search", query, "--brief", "--kind", kind, "--ddg-region", "cn-zh")
+                self.assertEqual(code, 3)
+                self.assertEqual(out["metrics"]["backend_calls"], 0)
+                row = out["results"][0]
+                self.assertEqual((row["status"], row["scope"], row["items"]), ("requires_host", "indexed", []))
+                request = row["host_request"]
+                self.assertEqual(request["action"], "search." + kind)
+                self.assertEqual(request["provider"], "duckduckgo_web")
+                self.assertEqual(request["search_tab"], "web" if kind == "web_index" else kind)
+                self.assertEqual(request["initial_access"], "anonymous")
+                self.assertEqual(request["limit"], 3)
+                url = urlsplit(request["search_url"])
+                self.assertEqual((url.scheme, url.netloc, url.path, url.fragment), ("https", "duckduckgo.com", "/", ""))
+                params = {"q": [query], "kl": ["cn-zh"]}
+                if kind != "web_index":
+                    params.update(ia=[kind], iax=[kind])
+                self.assertEqual(parse_qs(url.query), params)
+
+    def test_duckduckgo_does_not_issue_invalid_or_redirecting_handoffs(self):
+        self.cli("setup", "--network", "international", "--sources", "none")
+        for query, extra, status in (
+            ("  ", [], "invalid_request"), ("!g python", [], "invalid_request"),
+            ("python !w", [], "invalid_request"), (r"\python", [], "invalid_request"),
+            ("test", ["--cursor", "next"], "invalid_cursor"),
+            ("test", ["--kind", "posts"], "not_implemented"),
+        ):
+            with self.subTest(query=query, extra=extra):
+                _, out = self.cli("search", query, "--sources", "duckduckgo_web", "--once", *extra)
+                self.assertEqual(out["results"][0]["status"], status)
+                self.assertNotIn("host_request", out["results"][0])
+        for source, region in (("baidu_web", "cn-zh"), ("duckduckgo_web", "zh-cn"), ("duckduckgo_web", "cn-zh&kp=-2")):
+            _, out = self.cli("search", "test", "--sources", source, "--once", "--ddg-region", region)
+            self.assertEqual(out["status"], "invalid_request")
+
     def test_legacy_profile_requires_source_selection_without_silently_migrating(self):
         data = {"version": 1, "network": "international", "routing": "auto", "scenarios": ["general"]}
         self.profile.write_text(json.dumps(data), encoding="utf-8")

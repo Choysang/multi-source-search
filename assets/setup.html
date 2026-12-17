@@ -11,15 +11,15 @@
 <body>
 <main>
   <header><p class="eyebrow">多源检索 · 首次配置</p><h1>选择你的检索渠道</h1>
-    <p>普通搜索找不到所需内容时，AI 可以使用你选中的渠道。先尝试公开访问，确实需要时再复用登录状态或引导认证。</p></header>
+    <p>先选网页搜索的网络环境，再挑选补查原帖和评论的平台。先尝试公开访问，确实需要时再复用登录状态或引导认证。</p></header>
   <form id="preferences">
     <fieldset class="network"><legend>1 · 选择网络模式</legend>
       <label><input type="radio" name="network" value="china" required>中国版<span>筛除通常受限或可达性不确定的来源</span></label>
-      <label><input type="radio" name="network" value="international">国际版<span>有外网访问条件时使用，仍只查询已勾选来源</span></label>
+      <label><input type="radio" name="network" value="international">国际版<span>自动模式默认用 DuckDuckGo 查网页，可在配置文件中更改</span></label>
     </fieldset>
     <p id="network-note" class="note">先选择网络模式，再选择渠道。</p>
     <section id="source-section" hidden><h2>2 · 勾选需要的渠道</h2>
-      <p class="subtle">未勾选的不查询。专业分类按需展开，展开本身不会启用来源。</p>
+      <p class="subtle">只从勾选的平台补查。网页搜索引擎无需勾选。专业分类展开后可逐项选择。</p>
       <div id="source-groups"></div>
       <fieldset class="routing"><legend>检索时如何选择渠道</legend>
         <label><input type="radio" name="routing" value="auto" checked>由 AI 按问题从已选渠道中选择</label>

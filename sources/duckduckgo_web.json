@@ -1,0 +1,14 @@
+{
+  "id": "duckduckgo_web",
+  "name": "DuckDuckGo (DDG)",
+  "region": "Global",
+  "priority": "P0",
+  "tags": ["网页索引", "新闻", "图片", "待验证"],
+  "route_summary": "国际版自动模式默认通过宿主浏览器检索网页、新闻和图片。手动模式用 --sources duckduckgo_web 指定。--ddg-region cn-zh 仅设置结果地区。",
+  "integration_status": "host_browser_handoff",
+  "routes": [],
+  "unverified_or_missing": [
+    "2026-12-18 浏览器打开网页搜索时连接超时。新闻和图片结果未实测，大陆直连未验证。",
+    "索引摘要和缩略图只作线索，原文、原图出处及评论需另行核对。"
+  ]
+}

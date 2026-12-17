@@ -17,14 +17,15 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
 
-from mss.core import Client, ROOT, RetrievalError, enabled, env_value, fail, load_config, now, public_access_config, result, source_config, source_routes
+from mss.core import (Client, ROOT, RetrievalError, enabled, env_value, fail, load_config, now,
+                      public_access_config, result, source_config, source_routes, web_provider)
 from mss import profiles
 from mss.adapters import communities, generic, github, indicators, media, opencli
 
 INDEX = ROOT / "sources" / "index.json"
 SEARCH_PREVIEW_CHARS = 240
 DEFAULT_SEARCH = {"github": "search.repositories", "reddit": "search.submissions", "youtube": "search.videos",
-                  "baidu_web": "search.web_index", "yandex_web": "search.web_index",
+                  **dict.fromkeys(profiles.WEB_INDEX_SOURCES, "search.web_index"),
                   "xiaohongshu": "search.notes", "douyin": "search.videos", "wechat_mp": "search.public_article_index",
                   "weibo": "search.posts", "hacker_news": "search.stories", "stack_exchange": "search.questions",
                   "discourse": "search.topics", "mediawiki": "search.pages", "web": "search.web_index",
@@ -79,6 +80,7 @@ SUPPORTED = {
 # operate the host browser and must never report that route as connected.
 HOST_BROWSER_ACTIONS = {
     "baidu_web": {"search.web_index"}, "yandex_web": {"search.web_index"},
+    "duckduckgo_web": {"search.web_index", "search.news", "search.images"},
     "xiaohongshu": {"search.notes", "read.note", "list.comments", "list.replies"},
     "douyin": {"search.videos", "read.video", "list.comments", "list.replies"},
     "wechat_mp": {"search.public_article_index", "read.article", "list.comments", "list.replies"},
@@ -114,6 +116,36 @@ HOST_INDEX_DOMAINS = {
     "segmentfault": "segmentfault.com", "oschina": "oschina.net", "x": "x.com", "medium": "medium.com",
     "substack": "substack.com", "bluesky": "bsky.app", "guba": "guba.eastmoney.com", "xueqiu": "xueqiu.com",
 }
+
+
+# DuckDuckGo's kl codes are not ordinary language-country tags (cn-zh, not zh-cn).
+# https://duckduckgo.com/duckduckgo-help-pages/settings/params
+DDG_REGIONS = frozenset("""
+    xa-ar xa-en ar-es au-en at-de be-fr be-nl br-pt bg-bg ca-en ca-fr ct-ca cl-es cn-zh
+    co-es hr-hr cz-cs dk-da ee-et fi-fi fr-fr de-de gr-el hk-tzh hu-hu in-en id-id id-en
+    ie-en il-he it-it jp-jp kr-kr lv-lv lt-lt xl-es my-ms my-en mx-es nl-nl nz-en no-no
+    pe-es ph-en ph-tl pl-pl pt-pt ro-ro ru-ru sg-en sk-sk sl-sl za-en es-es se-sv ch-de
+    ch-fr ch-it tw-tzh th-th tr-tr ua-uk uk-en us-en ue-es ve-es vn-vi wt-wt
+""".split())
+
+
+def _duckduckgo_search(query, action, region, cursor, domain=None):
+    if not query.strip():
+        raise RetrievalError("invalid_request", "Search query must not be empty")
+    if cursor is not None:
+        raise RetrievalError("invalid_cursor", "DuckDuckGo browser search does not accept API cursors")
+    # These shortcuts can send the query straight to another site instead of showing the index.
+    if query.lstrip().startswith("\\") or re.search(r"(?<!\S)!", query):
+        raise RetrievalError("invalid_request", "Use a DuckDuckGo index query without bangs or direct navigation")
+    params = {"q": f"site:{domain} {query}" if domain else query}
+    if region:
+        params["kl"] = region
+    tab = {"search.news": "news", "search.images": "images"}.get(action, "web")
+    if tab != "web":
+        # The browser must still check the selected tab before reporting results.
+        params.update(ia=tab, iax=tab)
+    return {"provider": "duckduckgo_web", "transport": "host_browser",
+            "search_url": "https://duckduckgo.com/?" + urlencode(params), "search_tab": tab}
 
 
 def _weibo_browser_post(target):
@@ -259,9 +291,14 @@ def deduplicate(source, items, seen=None):
     return output, removed
 
 
-def detect_source(target):
+def detect_source(target, *, network_check=False):
     parsed = urlsplit(target)
-    host = (parsed.hostname or "").lower()
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if host == "duckduckgo.com" or host.endswith(".duckduckgo.com"):
+        # Keep ordinary pages such as the help center readable via the website adapter.
+        if network_check or not parsed.path.strip("/") or "q" in dict(parse_qsl(parsed.query)):
+            return "duckduckgo_web"
+        return "website"
     if host == "weixin.qq.com" and parsed.path.startswith("/sph/"):
         return "wechat_channels"
     matches = {
@@ -361,6 +398,8 @@ def catalog(config, args):
             continue
         allowed = profiles.allowed_source(network, sid)
         recommended = sid not in profiles.MANUAL_ONLY and sid not in profiles.WEB_INDEX_SOURCES
+        if sid == "duckduckgo_web":
+            recommended = allowed and enabled(config, sid) and config.get("routing_mode") != "manual"
         if not allowed and not args.source:
             continue
         if getattr(args, "recommended_only", False) and not recommended:
@@ -487,7 +526,7 @@ def invoke(client, config, source, action, target, limit, **kwargs):
 
 
 def _invoke_route(client, config, source, action, target, limit, *, once=False, cursor=None, parent_id=None, route_override=None, skip_routes=None,
-                  country=None, start_year=None, end_year=None):
+                  country=None, start_year=None, end_year=None, ddg_region=None):
     if source not in SUPPORTED and details(source) is None:
         return fail(source, None, action, RetrievalError("not_found", "Unknown source"))
     network = config.get("network_profile")
@@ -500,7 +539,7 @@ def _invoke_route(client, config, source, action, target, limit, *, once=False, 
         if source == "web":
             return fail(source, None, action, RetrievalError("network_restricted", "A generic web provider has no known China-network classification", "Use baidu_web or change the network mode"))
         if source in {"website", "rss"}:
-            detected = detect_source(target)
+            detected = detect_source(target, network_check=True)
             if detected not in {None, "website"} and not profiles.allowed_source(network, detected):
                 return fail(source, None, action, RetrievalError("network_restricted", "Target is a known international source"))
             try:
@@ -540,7 +579,8 @@ def _invoke_route(client, config, source, action, target, limit, *, once=False, 
         defaults.insert(0, "host_browser")
     if action in HOST_APP_ACTIONS.get(source, set()):
         defaults.append("host_app")
-    if action == "search.content" and source in HOST_INDEX_DOMAINS and config.get("web_provider") == "host_web":
+    if (action == "search.content" and source in HOST_INDEX_DOMAINS
+            and config.get("web_provider") in ("host_web", "duckduckgo_web")):
         defaults.append("host_web_index")
     routes = source_routes(config, source, action, defaults)
     if route_override:
@@ -557,20 +597,33 @@ def _invoke_route(client, config, source, action, target, limit, *, once=False, 
             attempts.append({"route": route, "status": "network_restricted", "error": "Host web provider is not classified for China mode"})
             continue
         if route == "host_web_index" and action == "search.content" and source in HOST_INDEX_DOMAINS:
+            domain = HOST_INDEX_DOMAINS[source]
+            request = {"query": target, "domain": domain, "limit": limit, "cursor": cursor,
+                       "action": action, "transport": "host_web_index", "network_profile": network}
+            if (web_provider(config) == "duckduckgo_web" and config.get("routing_mode") != "manual"
+                    and "host_browser" not in (skip_routes or [])):
+                try:
+                    request.update(_duckduckgo_search(target, action, ddg_region, cursor, domain))
+                except RetrievalError as exc:
+                    return fail(source, route, action, exc)
             return result(source, route, action, status="requires_host", scope="indexed",
                           error="Indexed discovery must be performed by an available host web-search tool",
                           hint="Search only the named domain and label the results as index coverage, not native platform search",
-                          host_request={"query": target, "domain": HOST_INDEX_DOMAINS[source], "limit": limit,
-                                        "cursor": cursor, "action": action, "transport": "host_web_index",
-                                        "network_profile": network}, attempts=attempts)
+                          host_request=request, attempts=attempts)
         if route == "host_browser" and action in HOST_BROWSER_ACTIONS.get(source, set()):
-            if source in {"baidu_web", "yandex_web"}:
+            if source in profiles.WEB_INDEX_SOURCES:
+                request = {"target": target, "query": target, "limit": limit, "cursor": cursor,
+                           "action": action, "transport": "host_browser", "provider": source,
+                           "network_profile": network}
+                if source == "duckduckgo_web":
+                    try:
+                        request.update(_duckduckgo_search(target, action, ddg_region, cursor))
+                    except RetrievalError as exc:
+                        return fail(source, route, action, exc)
                 return result(source, route, action, status="requires_host", scope="indexed",
                               error="Web-index search must be performed in the host browser",
                               hint="Use the named engine, mark advertisements, and open a result separately to read it",
-                              host_request={"target": target, "query": target, "limit": limit, "cursor": cursor,
-                                            "action": action, "transport": "host_browser", "provider": source,
-                                            "network_profile": network}, attempts=attempts)
+                              host_request=request, attempts=attempts)
             publication_url = None
             if source == "guba" and action in {"read.thread", "list.comments", "list.replies"}:
                 try:
@@ -744,8 +797,16 @@ def search(config, args, client):
         return {"status": "source_selection_required", "results": [], "error": "Choose sources for this request"}
     if not args.sources and scenario and scenario not in config.get("scenarios", ["general"]):
         return {"status": "scenario_not_enabled", "results": [], "error": f"Scenario {scenario} is not selected in the profile"}
-    chosen = list(dict.fromkeys(s.strip() for s in args.sources.split(","))) if args.sources else list(config.get("enabled_sources", []))
-    if not args.sources:
+    # An unscoped web search uses one index. Never fan it out to saved platforms too.
+    use_default_index = (not args.sources and not scenario and not args.domain
+                         and (not args.kind or f"search.{args.kind}" in HOST_BROWSER_ACTIONS["duckduckgo_web"])
+                         and args.route in (None, "host_browser") and web_provider(config) == "duckduckgo_web")
+    if args.sources:
+        chosen = list(dict.fromkeys(s.strip() for s in args.sources.split(",")))
+    elif use_default_index:
+        chosen = ["duckduckgo_web"]
+    else:
+        chosen = list(config.get("enabled_sources", []))
         allowed_regions = {str(region).lower() for region in config.get("regions", ["CN", "Global"])}
         region_by_source = {item["id"]: item["region"].lower() for item in all_sources()}
         chosen = [sid for sid in chosen if region_by_source.get(sid) in allowed_regions and enabled(config, sid)]
@@ -753,6 +814,12 @@ def search(config, args, client):
         chosen = [sid for sid in chosen if profiles.allowed_source(config["network_profile"], sid)
                   and scenarios.intersection(profiles.source_groups(sid))
                   and (config.get("source_selection_complete") is True or sid not in profiles.MANUAL_ONLY)]
+    ddg_region = getattr(args, "ddg_region", None)
+    if ddg_region is not None:
+        if "duckduckgo_web" not in chosen:
+            raise RetrievalError("invalid_request", "--ddg-region requires DuckDuckGo search")
+        if ddg_region not in DDG_REGIONS:
+            raise RetrievalError("invalid_request", "Expected a DuckDuckGo region code such as cn-zh")
     if args.domain:
         domain_path = ROOT / "domains" / f"{args.domain}.json"
         if not domain_path.is_file() or "/" in args.domain or "\\" in args.domain:
@@ -775,7 +842,7 @@ def search(config, args, client):
         sid = sid.strip()
         action = f"search.{args.kind}" if args.kind else DEFAULT_SEARCH.get(sid, "search.content")
         outputs.append(invoke(client, config, sid, action, args.query, args.limit, once=args.once, cursor=args.cursor,
-                              route_override=args.route, skip_routes=args.skip_route))
+                              route_override=args.route, skip_routes=args.skip_route, ddg_region=ddg_region))
     seen = set()
     for output in outputs:
         output["items"], removed = deduplicate(output["source"], output.get("items", []), seen)
@@ -832,10 +899,11 @@ def parser():
     diag.add_argument("--once", action="store_true")
     search_parser = sub.add_parser("search")
     search_parser.add_argument("query")
-    search_parser.add_argument("--sources", help="Comma-separated source IDs")
+    search_parser.add_argument("--sources", help="Comma-separated source IDs. Unscoped international auto search defaults to DuckDuckGo")
     search_parser.add_argument("--domain")
     search_parser.add_argument("--scenario", choices=sorted(profiles.SCENARIOS))
     search_parser.add_argument("--kind", help="Exact search object, e.g. issues or videos")
+    search_parser.add_argument("--ddg-region", help="Optional DuckDuckGo result region (kl), e.g. cn-zh")
     search_parser.add_argument("--limit", type=int)
     search_parser.add_argument("--brief", action="store_true", help="Preview search text; default to at most three results per source")
     search_parser.add_argument("--cursor")
@@ -911,6 +979,7 @@ def main():
         if args.command == "profile":
             output = {"status": "ok", "configured": config.get("network_profile") is not None and config.get("source_selection_complete") is True,
                       "network": config.get("network_profile"), "routing": config.get("routing_mode"),
+                      "default_web_provider": web_provider(config) if config.get("routing_mode") != "manual" else None,
                       "scenarios": config.get("scenarios"), "profile_path": config.get("profile_path"),
                       "selected_sources": config.get("enabled_sources", []), "auth_policy": "anonymous_first",
                       "source_selection_required": config.get("source_selection_complete") is not True,

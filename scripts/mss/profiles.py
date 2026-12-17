@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 SCENARIOS = {"general", "programming", "finance", "business", "academic", "public_affairs"}
-WEB_INDEX_SOURCES = frozenset({"baidu_web", "yandex_web"})
+WEB_INDEX_SOURCES = frozenset({"baidu_web", "yandex_web", "duckduckgo_web"})
 CHINA_SOURCES = {
     "baidu_web", "xiaohongshu", "douyin", "weibo", "zhihu", "bilibili", "kuaishou",
     "toutiao", "wechat_mp", "wechat_channels", "tieba", "csdn", "juejin",
@@ -18,7 +18,7 @@ CHINA_SOURCES = {
     "stack_exchange", "crossref", "openalex", "arxiv", "pubmed", "world_bank",
 }
 GROUPS = {
-    "general": {"baidu_web", "yandex_web", "xiaohongshu", "douyin", "weibo", "zhihu", "bilibili",
+    "general": {*WEB_INDEX_SOURCES, "xiaohongshu", "douyin", "weibo", "zhihu", "bilibili",
                 "kuaishou", "toutiao", "wechat_mp", "wechat_channels", "tieba", "douban", "reddit",
                 "youtube", "x", "bluesky", "mastodon", "medium", "substack", "mediawiki", "discord"},
     "programming": {"csdn", "juejin", "v2ex", "cnblogs", "segmentfault", "oschina", "github",
@@ -123,7 +123,7 @@ def load_profile(config_path=None, override=None):
 def save_profile(data, config_path=None, override=None, replace=False):
     validate_profile(data)
     if WEB_INDEX_SOURCES.intersection(data.get("sources", [])):
-        raise ValueError("Web indexes are one-time search routes, not supplemental source choices")
+        raise ValueError("Web indexes are configured separately from supplemental platform choices")
     path = profile_path(config_path, override)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
@@ -152,6 +152,11 @@ def allowed_source(network, source):
 
 
 def network_summary(source):
+    if source == "duckduckgo_web":
+        return {"china_status": "uncertain_or_variable", "china_allowed": False,
+                "basis": "host_browser_timeout", "reviewed_on": "2026-12-18",
+                "mainland_live_tested": False,
+                "note": "浏览器访问超时，未验证大陆直连。kl=cn-zh 仅设置结果地区。"}
     if source in CHINA_SOURCES:
         status, note = "usually_reachable", "通常可在中国网络直连；未做大陆现场实测"
     elif source in {"v2ex", "github", "hacker_news", "discourse", "yandex_web", "sec_edgar", "fred", "congress_gov", "federal_register"}:

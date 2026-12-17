@@ -68,6 +68,7 @@ class ConfigurationUiTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertNotIn("baidu_web", ids)
         self.assertNotIn("yandex_web", ids)
+        self.assertNotIn("duckduckgo_web", ids)
         self.assertNotIn("authorized_sources", raw)
 
     def test_save_and_readback_preserve_only_chosen_sources(self):
@@ -94,6 +95,7 @@ class ConfigurationUiTests(unittest.TestCase):
         for payload in (self.choices(password="do-not-save"), self.choices(authorized_sources=["juejin"]),
                         self.choices(sources=["github"]), self.choices(sources=["guba"]),
                         self.choices(sources=["baidu_web"]),
+                        self.choices(network="international", sources=["duckduckgo_web"]),
                         self.choices(network="international", sources=["yandex_web"])):
             with self.subTest(keys=list(payload)):
                 self.assertEqual(self.post(payload)[0], 400)

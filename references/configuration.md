@@ -2,7 +2,7 @@
 
 ## 首次使用
 
-先运行 `python scripts/retrieve.py profile`。首次运行 `configure`，在本地页面选择中国版/国际版，再勾选来源；通用渠道直接展示，专业分类默认折叠。没有浏览器时使用下面的CLI。国际模式仅扩大候选范围，仍只查询明确选中的来源，不另设认证许可选择。
+先运行 `python scripts/retrieve.py profile`。首次运行 `configure`，在本地页面选择中国版或国际版，再勾选补查平台。通用渠道直接展示，专业分类默认折叠。没有配置页时使用下面的 CLI。国际版自动模式默认用 DuckDuckGo 搜索网页。站内补查仍限于选中的平台。
 
 ```text
 python scripts/retrieve.py configure
@@ -17,7 +17,25 @@ python scripts/retrieve.py search "招商银行" --sources guba --brief
 
 `auto` 由 Agent 根据语义从已选来源中选少量互补渠道，再传给 `search --sources`；CLI 不运行模型，只按固定顺序和分类过滤。`manual` 每次须显式传 `search --sources`。两种模式都不扩大已保存的选择。每轮最多3个来源、最多2轮、12次可观察后端调用，这是可配置预算，不是性能测量结果。
 
-百度和 Yandex 属于普通网页索引。需要指定提供方时，可用 `search <关键词> --sources baidu_web --brief --once` 或国际模式下的 `--sources yandex_web --brief --once`。索引结果标 `scope=indexed`。
+网页索引独立于补查平台，无需勾选，结果标 `scope=indexed`。百度用 `search <关键词> --sources baidu_web --brief --once` 临时指定。国际模式另可临时指定 `yandex_web`。
+
+### DuckDuckGo 默认搜索
+
+当 `profile` 显示 `default_web_provider` 为 `duckduckgo_web` 时，以下命令只交接一次 DDG 搜索。即使补查平台选了 `none` 也可使用。指定 `--sources`、`--scenario` 或 `--domain` 后，按所选平台或范围检索，不另加一次全网搜索。
+
+```text
+python scripts/retrieve.py search "site:docs.python.org asyncio" --brief
+python scripts/retrieve.py search "空间站" --kind news --ddg-region cn-zh --brief
+python scripts/retrieve.py search "朱鹮" --kind images --brief
+```
+
+省略 `--kind` 时查网页。中文关键词可直接输入。需要偏向中国地区时加 `--ddg-region cn-zh`，对应[官方地区参数](https://duckduckgo.com/duckduckgo-help-pages/settings/params) `kl=cn-zh`。省略时不覆盖地区设置。该参数不切换网络模式，也不代表大陆可直连。
+
+在配置文件顶层设置 `web_provider = "host_web"` 可保留宿主搜索，恢复原有 CLI 按已选平台检索的行为。将 `duckduckgo_web` 加入 `hard_disabled_sources` 或从 `regions` 移除 `Global` 也会关闭默认 DDG。国际版手动模式须传 `--sources duckduckgo_web`。若已关闭默认 DDG，本次明确指定时可加 `--once`。中国模式始终不调用 DDG。
+
+CLI 返回 `requires_host` 时，宿主按[浏览器交接规则](backend-contract.md)打开搜索页。无法访问时记录原因，只有来源范围允许时才能改用宿主搜索。查询词会出现在请求网址中，可能留在浏览器历史或日志里。[DDG 的隐私政策](https://duckduckgo.com/privacy)不涵盖宿主和结果网站。仅发送必要的公开关键词，避开会把查询转交其他网站的 [!bang 和直达语法](https://duckduckgo.com/duckduckgo-help-pages/results/syntax)。
+
+### 本地偏好与预算
 
 偏好保存在 `~/.config/multi-source-search/profile.json`。`--profile` 或 `MSS_PROFILE` 可指定另一文件。指定 `--config` 时，默认偏好文件是该配置名加 `.profile.json`。v3 包含 `network`、`routing`、`scenarios`、`sources`。v2 按匿名优先读取。旧 v2、v3 写入的通用索引从有效选择中过滤，旧文件保留。v1 需补选来源后保存。TOML 的 `enabled_sources` 不扩大 profile 中的明确选择。
 

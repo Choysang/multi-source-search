@@ -17,6 +17,26 @@
     "scope_notes": "保留候选，不自动推荐。",
     "summary": "搜索：人机验证受阻（2026-11-10样本）"
   },
+  "duckduckgo_web": {
+    "checked_on": "2026-12-18",
+    "anonymous_search": "网页连接超时，新闻和图片未实测",
+    "anonymous_text": "目标另读",
+    "anonymous_comments": "不适用",
+    "authentication_notes": "未到达结果页，无法判断登录要求",
+    "scope_notes": "国际版自动模式的默认网页索引。普通浏览器连接超时，独立 HTML 探测出现验证页。结果地区与网络可达性分开判断。",
+    "summary": "网页索引访问超时，未取得结果（2026-12-18）",
+    "latest_checks": [
+      {
+        "action": "search.web_index",
+        "checked_on": "2026-12-18",
+        "status": "timeout",
+        "access_phase": "anonymous",
+        "scope": "indexed",
+        "region": "cn-zh",
+        "error": "ERR_CONNECTION_TIMED_OUT"
+      }
+    ]
+  },
   "xiaohongshu": {
     "checked_on": "2026-11-13",
     "anonymous_search": "本次需登录",

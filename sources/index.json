@@ -1,6 +1,7 @@
 [
   {"id":"baidu_web","name":"百度网页搜索","region":"CN","priority":"P0","tags":["网页索引","通用"],"domains":["daily"],"documented_actions":["search.web_index"]},
   {"id":"yandex_web","name":"Yandex Search","region":"Global","priority":"P2","tags":["网页索引","待验证"],"domains":["daily"],"documented_actions":["search.web_index"]},
+  {"id":"duckduckgo_web","name":"DuckDuckGo (DDG)","region":"Global","priority":"P0","tags":["网页索引","新闻","图片","待验证"],"domains":["daily"],"documented_actions":["search.web_index","search.news","search.images"]},
   {
     "id": "xiaohongshu",
     "name": "小红书",
